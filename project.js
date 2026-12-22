@@ -50,6 +50,15 @@ async function loadProject() {
     const visualMedia = (project.media || []).filter((m) => m.type === "image" || m.type === "youtube");
     const pdfMedia = (project.media || []).filter((m) => m.type === "pdf");
 
+    const mediaCountClass =
+      visualMedia.length === 1
+        ? "media-count-1"
+        : visualMedia.length === 2
+        ? "media-count-2"
+        : visualMedia.length === 3
+        ? "media-count-3"
+        : "media-count-many";
+
     const mediaHtml = visualMedia
       .map((m) => {
         if (m.type === "youtube") {
@@ -108,7 +117,7 @@ async function loadProject() {
 
       ${highlightsHtml}
 
-      ${mediaHtml ? `<div class="detail-media-grid">${mediaHtml}</div>` : ""}
+      ${mediaHtml ? `<div class="detail-media-grid ${mediaCountClass}">${mediaHtml}</div>` : ""}
 
       <div class="detail-section">
         <h3>Overview</h3>
