@@ -124,7 +124,7 @@
   ]
 }
 
-    {
+{
       "id": "ek131-temp-sensing-box",
       "title": "Arduino Temperature Sensing Box",
       "course": "Intro to Engineering (EK 131)",
@@ -183,4 +183,4 @@
           "caption": "Laser-cut internal acrylic mounting plate designed to secure the Arduino Uno R3 and custom battery holder."
         }
       ]
-    },
+    },    
