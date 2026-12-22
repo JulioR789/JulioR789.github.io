@@ -487,3 +487,75 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Dedicated Project Pages */
+.project-card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.project-page {
+  padding: 2.5rem 0 5rem;
+}
+
+.back-link {
+  display: inline-block;
+  color: #a5b4fc;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--text);
+}
+
+.project-detail-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.detail-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  line-height: 1.2;
+  margin: 0.45rem 0 1rem;
+  color: var(--text);
+}
+
+.detail-tags {
+  margin-bottom: 1.75rem;
+}
+
+.detail-media-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.media-caption {
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.detail-section {
+  margin-top: 1.75rem;
+}
+
+.detail-section h3 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a5b4fc;
+  margin-bottom: 0.5rem;
+}
+
+.detail-section p {
+  color: var(--text);
+  line-height: 1.7;
+}
+
