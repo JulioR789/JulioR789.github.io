@@ -406,6 +406,62 @@
       ]
     },
     {
+      "id": "ec523-anime-character-retrieval",
+      "title": "Contrastive Image & Vision-Language Anime Character Retrieval",
+      "course": "Deep Learning (EC 523)",
+      "timeline": "Spring 2026",
+      "contributions": ["Programming/Circuitry", "Analysis/Data Processing", "Leadership"],
+      "summary": "End-to-end open-gallery anime character retrieval system using supervised contrastive ViTs (DINOv3, DeiT-S), DeVISE text alignment, LoRA-tuned CLIP/SigLIP2 models, and FAISS vector search on 50,000 Danbooru2021 images.",
+      "highlights": [
+        "Sourced, cleaned, and uploaded a balanced 50,000-image top-500 character subset of Danbooru2021 onto the BU Shared Computing Cluster (SCC) — 40,000 train, 2,500 gallery, 7,500 query.",
+        "Built the data-cleaning scripts, preprocessing pipeline, and model training/tuning workflows across all scripts/, extrascripts/, and data/ directories in the public GitHub repository.",
+        "Achieved best image-query retrieval with fine-tuned DINOv3 ViT-S/16 (Recall@1: 0.488, Recall@10: 0.806, MRR: 0.597) in 9.74 min and 4.33 GB peak GPU memory.",
+        "Achieved best text-query retrieval with LoRA fine-tuned OpenAI CLIP ViT-B/32 (Recall@1: 0.257, Recall@10: 0.604, MRR: 0.371) in 12.23 min and 2.52 GB peak GPU memory.",
+        "Partnered directly with Jiaqiang Zhu to take terminal-based retrieval pipelines into a FAISS-indexed local web interface supporting both image and natural-language queries."
+      ],
+      "details": "For our EC 523 (Deep Learning) final project, we built an end-to-end open-gallery retrieval system for anime character recognition—framing the problem as metric-learning similarity search rather than fixed closed-set classification so new characters can be enrolled without retraining. Repository: https://github.com/SoymilkWinsAgain/EC523_Final_Project",
+      "role": "Along with Jiaqiang Zhu, I completed the vast majority of the technical implementation (with teammates Jun Xie and Minh Nguyen supporting planning and report drafting). I sourced and uploaded the Danbooru2021 dataset to the BU SCC, wrote all data-cleaning scripts, and ran the model training and hyperparameter tuning across the scripts/, extrascripts/, and data/ directories in the GitHub repo. Jiaqiang built the local web UI and packaging to bring the terminal retrieval models into an interactive demo.",
+      "sections": [
+        {
+          "heading": "Phase 1 — Framing & Dataset Engineering on BU SCC",
+          "body": "Starting from a dual-encoder proposal using DAF:re (561k cropped faces), we pivoted to Danbooru2021 (4.9M images, 162M tags) because it offered richer structured tags for joint image-text experiments. To balance experimental depth with compute limits, I filtered and constructed a controlled top-500 single-character subset totaling 50,000 images (40,000 train, 10,000 validation split into 2,500 gallery and 7,500 query images) and stripped character names from generated text prompts so text retrieval reflected true visual/semantic alignment rather than string matching."
+        },
+        {
+          "heading": "Phase 2 — Baselines: Raw Frozen vs. From-Scratch Training",
+          "body": "We benchmarked four image-only backbones (DeiT-S, Google ViT-B/16, DINOv3 ViT-S/16, timm ViT-B/16) and three joint vision-language models (OpenAI CLIP ViT-B/32, LAION OpenCLIP ViT-B/32, Google SigLIP2 Base). Training from scratch performed poorly under our compute budget (DeiT-S R@1: 0.009, OpenAI CLIP R@1: 0.008), confirming that pretrained initialization was essential. Raw frozen features worked as useful baselines (raw SigLIP2 image MRR: 0.356; raw OpenAI CLIP text MRR: 0.270), setting clear targets for fine-tuning."
+        },
+        {
+          "heading": "Phase 3 — Fine-Tuning: Contrastive ViTs vs. DeVISE vs. LoRA CLIP",
+          "body": "Supervised contrastive fine-tuning produced massive gains for image-only backbones—DINOv3 ViT-S/16 jumped from 0.179 to 0.597 image MRR (R@1: 0.488, R@10: 0.806), likely due to its self-supervised fine-grained pretraining. For text-query search, we tested a lightweight DeVISE-style MLP mapping into frozen Qwen3-Embedding-0.6B vectors (best: DINOv3+DeVISE text MRR 0.225), which was outperformed by joint LoRA fine-tuning of OpenAI CLIP ViT-B/32 (text R@1: 0.257, R@10: 0.604, MRR: 0.371). These results pointed directly toward a hybrid deployment: DINOv3 for image-to-image lookup and OpenAI CLIP for natural-language search."
+        }
+      ],
+      "tools": ["PyTorch", "BU SCC (HPC)", "Hugging Face Transformers", "OpenCLIP", "DINOv3 / ViT", "LoRA", "FAISS", "GitHub"],
+      "outcomes": "Final Report: 93/100 · Progress Report: 92/100 · Project Proposal: 90/100. Full reproducible codebase published at https://github.com/SoymilkWinsAgain/EC523_Final_Project with FAISS indexing and a local web UI.",
+      "thumbnail": "assets/images/ec523/523thumb.jpg",
+      "media": [
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/ec523-final-report.pdf",
+          "caption": "EC 523 Final Project Report (PDF)"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/ec523-progress-report.pdf",
+          "caption": "EC 523 Project Progress Report (PDF)"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/ec523-proposal.pdf",
+          "caption": "EC 523 Project Proposal (PDF)"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/ec523-presentation.pdf",
+          "caption": "EC 523 Presentation Slides (PDF)"
+        }
+      ]
+    },
+    {
       "id": "chem-study-randomizer",
       "title": "Randomized Chemistry Study Script",
       "course": "Personal Projects",
