@@ -599,3 +599,30 @@ body {
   border-radius: 12px;
   background: #0b0f26;
 }
+
+/* Dynamic Media Sizing by Item Count */
+.detail-media-grid.media-count-1 .detail-media-item {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.detail-media-grid.media-count-1 .modal-image {
+  height: auto;
+  max-height: 440px;
+  object-fit: contain;
+}
+
+.detail-media-grid.media-count-2 .detail-media-item {
+  max-width: none;
+}
+.detail-media-grid.media-count-2 .modal-image {
+  height: 260px;
+  object-fit: cover;
+}
+
+.detail-media-grid.media-count-3 .detail-media-item {
+  max-width: none;
+}
+.detail-media-grid.media-count-3 .modal-image {
+  height: 190px;
+  object-fit: cover;
+}
