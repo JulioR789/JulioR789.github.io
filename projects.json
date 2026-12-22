@@ -120,6 +120,45 @@
       ]
     },
     {
+      "id": "ek301-acrylic-truss-project",
+      "title": "Acrylic Truss Design, Solver & Testing",
+      "course": "Engineering Mechanics (EK 301)",
+      "timeline": "Spring 2025",
+      "contributions": ["Mechanical", "Programming/Circuitry", "Leadership"],
+      "summary": "Custom MATLAB structural equilibrium solver, buckling/uncertainty analysis, and physical acrylic truss fabrication designed to support 32 oz across a 31.5-inch span.",
+      "highlights": [
+        "Built a general-purpose MATLAB solver (`Truss_solver.m`) using connection matrices to compute member tensions, compressions, reaction forces, buckling thresholds, cost, and load-to-cost ratio.",
+        "Verified the solver against hand-calculated static equilibrium solutions (exact match across all 13 members and 3 reaction forces) before iterating on final designs.",
+        "Optimized final truss ('Gurt: Yo') by shortening top/bottom horizontal members from 11 in to 10.5 in to meet span limits—reducing cost to $188.50 while maintaining a 32 ± 2.7 oz max theoretical load (0.1698 oz/$).",
+        "Implemented a two-person measure-and-verify QA workflow during acrylic scoring, snapping, and taping to minimize fabrication error.",
+        "Led the team's Hartford Civic Center collapse case study discussion, analyzing real-world factors of safety and the limits of unverified simulations."
+      ],
+      "details": "For EK 301 (Engineering Mechanics I), our 3-person team (Julio Reyes, Kevin Tiet, Vitaly Podvorchan) designed, simulated, built, and tested an acrylic truss capable of supporting a 32 oz load positioned 10.5 in from a roller joint across a 31-inch span requirement with a 1-inch vertical elevation.",
+      "role": "I authored essentially all of the MATLAB structural analysis code (`Truss_solver.m` and `.mat` geometry input files), handled core buckling/uncertainty calculations, participated in physical acrylic measuring/cutting, assembly, and testing, and served as Group Leader for our Hartford Civic Center collapse case study review.",
+      "sections": [
+        {
+          "heading": "Phase 1 — MATLAB Structural Solver & Hand Verification",
+          "body": "Instead of solving every candidate truss by hand, I built a reusable MATLAB script (`Truss_solver.m`) that ingested a joint-member connection matrix (C), reaction vectors (Sx, Sy), joint coordinates (X, Y), and load vector (L). The script assembled the 2j × (m+3) equilibrium matrix A, solved T = A\\L for all member forces and reactions, and evaluated Euler-like empirical buckling failure using F_max = 2390 * L^(-1.811) with ±1.35 oz uncertainty. Before trusting it on custom designs, we verified the solver against a 13-member hand-calculated practice problem and matched every single tension, compression, zero-force member, and reaction force (Ax = 0, Ay = 16.67 oz, Hy = 8.33 oz)."
+        },
+        {
+          "heading": "Phase 2 — Iterating from 'Gurt' to 'Gurt: Yo'",
+          "body": "We evaluated two preliminary designs ('Gurt' at $191.00 and 'Truss 2' at $185.00), discovering that our initial 11-inch uniform member lengths exceeded the required span bounds. For the final design ('Gurt: Yo'), we shortened the top and bottom horizontal members from 11 in to 10.5 in while keeping diagonals at 11 in (θ ≈ 61.5°). Re-running the MATLAB simulation showed that 'Gurt: Yo' maintained the full 32 oz theoretical max load (with ±2.7 oz propagated error) while lowering total cost to $188.50 (0.1698 oz/$ load-to-cost ratio), and keeping critical compression member forces below buckling."
+        },
+        {
+          "heading": "Phase 3 — Physical Fabrication & QA Process",
+          "body": "We fabricated the final 11-member, 7-joint truss from acrylic by measuring with a yardstick, scoring with a knife, snapping pieces to length, and joining/reinforcing nodes with tape while keeping members flat to avoid introducing pre-strain. Knowing hand-scoring introduces ~0.1 in variance, we set up a deliberate two-person quality control rule: one person measured and a second verified before cutting and again before taping each joint."
+        },
+        {
+          "heading": "Engineering Ethics — Hartford Civic Center Case Study",
+          "body": "As Group Leader for the final report appendix, I facilitated our team's analysis of the Hartford Civic Center roof collapse. We tied the failure directly back to our own project workflow: simulations are only as trustworthy as their physical verification, flagged structural defects must always be re-checked after correction, and real-world human-safety structures demand far higher factors of safety (e.g., ≥4) and stronger materials than acrylic rather than aggressive cost optimization."
+        }
+      ],
+      "tools": ["MATLAB", "Static Equilibrium Analysis", "Uncertainty Propagation", "Acrylic Fabrication", "Mechanical Testing"],
+      "outcomes": "Final Design Report scored 90/100 (Preliminary Design Report: 82/100). Successfully validated MATLAB predictions against hand calculations and built a cost-optimized 32 oz-rated truss meeting span constraints.",
+      "thumbnail": "",
+      "media": []
+    },
+    {
       "id": "chem-study-randomizer",
       "title": "Randomized Chemistry Study Script",
       "course": "Personal Projects",
