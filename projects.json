@@ -176,6 +176,57 @@
       ]
     },
     {
+      "id": "ek210-line-following-car",
+      "title": "Autonomous Line-Following Car",
+      "course": "Intro to Engineering Design (EK 210)",
+      "timeline": "Fall 2024",
+      "contributions": ["Programming/Circuitry", "Analysis/Data Processing", "Leadership"],
+      "summary": "Autonomous Arduino Uno-powered vehicle using IR line followers, HC-SR04 ultrasonic obstacle detection, and L298N differential steering—capable of carrying 250g and navigating ≥135° turns.",
+      "highlights": [
+        "Led all circuitry/wiring (85% team share), Arduino programming (90% team share), and sensor/actuator calibration for a 4-person design team.",
+        "Benchmarked IR vs. ultrasonic distance sensors and stepper vs. DC motors—pivoting to an HC-SR04 ultrasonic sensor and 4-wheel differential steering via an L298N H-bridge.",
+        "Validated IR line-follower mounting angle (~96% accuracy at 270°) and ultrasonic distance readings across 12 test distances.",
+        "Met core competition specs: ±3 cm path tracking, ≥135° turns, 10 cm obstacle stop, <3 s resume after obstacle removal, 250 g payload, and ~1.75 hr battery runtime.",
+        "Coordinated team progress across sub-teams (mechanical housing, electronics/code, reports/presentations) and delivered all technical circuitry & programming presentation sections."
+      ],
+      "details": "For EK 210 (Intro to Engineering Design), our 4-person team (Julio Reyes, Kieran Garner, Emma Moussally, Ivan Marin) engineered an autonomous, battery-powered line-following vehicle designed to carry a 250 g payload, follow a dark track within ±3 cm, navigate turns ≥135°, stop at least 10 cm before obstacles, and resume within 3 seconds once cleared.",
+      "role": "As team lead and sole electronics/software engineer, I designed and wired the complete circuit (85% of build), wrote and tuned all Arduino firmware (90% of code), researched sensor datasheets, ran hardware validation tests alongside Kieran, and presented every circuitry and programming section. Kieran Garner led the plywood/chassis build (85% mechanical), while Emma Moussally and Ivan Marin led report writing and slide assembly.",
+      "sections": [
+        {
+          "heading": "Phase 1 — Sensor & Actuator Trade Studies",
+          "body": "Early modeling compared 28BYJ-48 stepper motors, Smraza 9g micro servos, and 200 RPM DC gear motors. Lifting tests showed the stepper averaged only ~0.00783 m/s—far too slow for a 2-minute course—while DC motors with 6.2 cm wheels projected ~0.649 m/s. Initially we planned servo-steered front wheels and an IR distance sensor, but prototyping revealed poor IR distance reliability and mechanical complexity with dual servos. Following client feedback, we pivoted to an HC-SR04 ultrasonic sensor for obstacle detection and 4-wheel differential steering driven by an L298N H-bridge."
+        },
+        {
+          "heading": "Phase 2 — Circuitry, Power & Control Logic",
+          "body": "Powered by a 12V TalentCell LiPo battery with common ground through the Arduino Uno, the final circuit isolated logic power from the four DC motors. I wrote the control loop to continuously poll the ultrasonic pulse echo and both left/right IR line followers: if an obstacle appeared within 10 cm (+5 cm buffer), all motors cut off and polled every 500 ms until cleared; otherwise, pulsed differential drive (100 ms forward/turn bursts with 125–150 ms off-delays) kept the vehicle tracking smoothly through sharp corners."
+        },
+        {
+          "heading": "Phase 3 — Testing, Calibration & Real-World Trade-Off",
+          "body": "I spent extensive lab hours tuning sensor placement and pulse timing—measuring line-follower accuracy vs. mounting angle (~96% at 270°, dropping sharply at 300° and 330°) and calibrating ultrasonic readings from 5 cm to 60 cm. The vehicle met every tracking, turning, stopping, resume, and payload metric with ~1.75 hours of battery life. The one metric we missed was the 2-minute full-course time limit: we calibrated against thicker classroom duct tape, whereas the final competition track used thinner electrical tape, causing extra oscillatory corrections."
+        }
+      ],
+      "tools": ["Arduino Uno", "C++ / Arduino IDE", "L298N H-Bridge", "HC-SR04 Ultrasonic Sensor", "IR Line-Follower Modules", "Differential Steering", "Tinkercad Circuits"],
+      "outcomes": "Successfully demonstrated autonomous tracking, 10 cm obstacle stopping, <3 s recovery, ≥135° turns, and 250 g payload delivery across prototype (75/80) and final demos. Detailed Design Report scored 92/100; Modeling Assignment scored 76/80; Team Problem Definition scored 90/100.",
+      "thumbnail": "",
+      "media": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/embed/-rbQJ8s44YE",
+          "caption": "EK 210 Prototype Demo Video"
+        },
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/embed/6COF3rfNFm4",
+          "caption": "EK 210 Final Car Demo Video"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/ek210-final-report.pdf",
+          "caption": "EK 210 Final Report (PDF)"
+        }
+      ]
+    },
+    {
       "id": "chem-study-randomizer",
       "title": "Randomized Chemistry Study Script",
       "course": "Personal Projects",
