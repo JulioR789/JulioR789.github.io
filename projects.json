@@ -22,14 +22,84 @@
   ],
   "projects": [
     {
+      "id": "ek122-epa-echo-analysis",
+      "title": "EPA Air Pollution & Greenhouse Gas Emissions Analysis",
+      "course": "Intro to Programming (EK 121/122)",
+      "timeline": "Fall 2023",
+      "contributions": ["Programming/Circuitry", "Analysis/Data Processing"],
+      "summary": "MATLAB data-cleaning pipeline and classification learner analysis on the EPA ECHO dataset (2.75M+ records) to identify top U.S. industrial greenhouse gas emitters.",
+      "highlights": [
+        "Cleaned and reduced a 2.75M+ row, 134-column EPA dataset down to 13 relevant features and ~170,341 usable observations for machine learning.",
+        "Discovered a heavily right-skewed CO2 distribution (mean ~417,163 metric tons vs. median ~76,690 metric tons) and isolated 54 extreme emitters.",
+        "Identified that just 5 SIC industry codes accounted for all 54 outliers—with Electric Services (SIC 4911) representing 48 of them (~2.86 × 10⁸ metric tons total).",
+        "Used MATLAB's Classification Learner App with 5-fold cross-validation to pinpoint geographic emission hotspots (Point of Rocks, WY) and enforcement leads.",
+        "Earned 73.5/75 (98%) across Project Deliverables A–D."
+      ],
+      "details": "For our EK 122 MATLAB final project, our 3-person team investigated a societal-scale dataset from the EPA's Enforcement and Compliance History Online (ECHO) database. The goal was to use data preprocessing, statistical analysis, and MATLAB's Classification Learner App to determine which U.S. industries and regions disproportionately drive Clean Air Act violations and CO2 emissions.",
+      "role": "As one of three equal contributors (33.3% split), I focused primarily on the MATLAB programming side—writing data-cleaning scripts to filter columns, randomize tables, detect and remove NaNs/empty cells, and working inside MATLAB's Classification Learner App. Team lead Lionel Wolfe sourced the dataset direction and led report writing alongside our third partner, Martin Meinert.",
+      "sections": [
+        {
+          "heading": "Phase 1 — Framing the Problem & AI Bias",
+          "body": "Before touching code (Deliverables A & B), we examined how bias enters machine learning pipelines—training data, algorithmic, and cognitive bias—and selected the weekly updated EPA ECHO dataset because of its real-world regulatory impact. From the start, our goal was to avoid introducing sampling bias when handling incomplete emissions records."
+        },
+        {
+          "heading": "Phase 2 — Cleaning 2.75 Million Rows in MATLAB",
+          "body": "Raw ECHO data arrived with ~2.75M rows and 134 columns. Using custom helper functions (findkills, inverter, columnkiller, and Randomizetable), we narrowed the table to 13 key columns covering facility names, coordinates, compliance flags, Clean Air Act (CAA) status, GHG CO2 releases, and SIC/NAICS industry codes. After quantifying missing data (e.g., 99.73% NaN in CO2 releases, 90.56% empty in CAA compliance, 1.90% NaN in lat/long), we removed rows lacking valid CAA/FAC compliance or geographic coordinates—leaving ~260,605 rows—while intentionally keeping NaN values in the GHG column so we wouldn't skew the sample. In Deliverable D, we caught and removed remaining NaNs in SIC/NAICS codes, bringing the ML-ready dataset to 170,341 observations."
+        },
+        {
+          "heading": "Phase 3 — Statistical Analysis & Outliers",
+          "body": "Because most columns were categorical, we focused our quantitative analysis on GHG_CO2_RELEASES. Finding a mean of ~417,163 metric tons against a median of ~76,690 metric tons immediately signaled a strong rightward skew. Instead of discarding outliers as noise, we treated them as the core story: all 54 statistical outliers sat above the mean, and all 54 belonged to only 5 SIC codes—Nitrogenous Fertilizers (2873), Petroleum Refining (2911), Primary Aluminum Production (3334), Steam/Gas/Hydraulic Turbines (3511), and Electric Services (4911). Electric Services alone accounted for 48 of the 54 outliers."
+        },
+        {
+          "heading": "Phase 4 — Classification Learner & What We Learned",
+          "body": "A simple confusion-matrix style approach struggled due to the high number of categorical values, and bar charts of violations-per-industry were uninformative because every industry had at least one violation. Pivoting to scatter plots inside MATLAB's Classification Learner App (5-fold cross-validation) revealed much clearer trends: state governments lead the bulk of violation enforcement compared to local or federal EPA teams, and Wyoming—specifically a facility in Point of Rocks—stood out as the largest single recorded emitter, tied directly to SIC 4911. One key caveat we documented in our conclusion was that SIC 4911 lumps together fossil fuel power plants alongside hydro and nuclear facilities, meaning real-world policy targeting would require finer sub-classification data."
+        }
+      ],
+      "tools": ["MATLAB", "Classification Learner App", "Statistical Analysis", "Data Preprocessing"],
+      "outcomes": "Final deliverable scores: Deliverable A (5/5), Deliverable B (20/20), Deliverable C (20/20), Deliverable D (28.5/30) — 73.5/75 (98%). The only deduction (-1.5 pts) was for omitting a correlation coefficient.",
+      "thumbnail": "",
+      "media": []
+    },
+    {
+      "id": "chem-study-randomizer",
+      "title": "Randomized Chemistry Study Script",
+      "course": "Personal Projects",
+      "timeline": "Fall 2023",
+      "contributions": ["Programming/Circuitry"],
+      "summary": "Lightweight Python script built during finals prep to randomize textbook practice problems and prevent answer memorization.",
+      "highlights": [
+        "Built spontaneously during study breaks while preparing for a general chemistry final that required a near-perfect score for an A.",
+        "Replaced linear textbook review with randomized problem selection by chapter to prevent sequential memorization.",
+        "Early practical application of EK 121 Python fundamentals to solve a real day-to-day problem."
+      ],
+      "details": "A small, personal Python utility created on the fly during finals week to make exam studying more effective.",
+      "role": "Solo developer — conceived, wrote, and used the script independently during finals prep.",
+      "sections": [
+        {
+          "heading": "The Problem",
+          "body": "While studying for my general chemistry final, I needed a nearly perfect score to secure an A. After working through the textbook problem sets enough times, I realized I wasn't just solving the chemistry—I had memorized the order of the page. Doing one problem automatically reminded me of the setup and steps for the next couple of problems below it."
+        },
+        {
+          "heading": "The Quick Solution",
+          "body": "During a study break, I put together a short Python script using what I had just learned in EK 121 (Intro to Python). It simply picked a random problem number from a chosen chapter so I had to jump around cold—forcing real recall and setup reasoning instead of pattern memorization. Even though the original script was lost on an older laptop, it stands out as one of my most spontaneous, practical uses of classroom programming outside of an assignment."
+        }
+      ],
+      "tools": ["Python"],
+      "outcomes": "Broke sequential memorization during high-stakes exam prep and reinforced using code as a fast, everyday problem-solving tool.",
+      "thumbnail": "",
+      "media": []
+    },
+    {
       "id": "senior-design-fire",
       "title": "Fire Detection & Alert Delivery System",
       "course": "Senior Design (ME 460/462)",
       "timeline": "Fall 2026 – Spring 2027",
       "contributions": ["Mechanical", "Programming/Circuitry", "Leadership"],
+      "highlights": [],
       "summary": "Placeholder card for your Senior Design capstone project. We'll expand full specs, metrics, and media next.",
       "details": "Ready to populate with SDR milestones, CAD renders, system architecture, and test videos.",
       "role": "",
+      "sections": [],
       "tools": [],
       "outcomes": "",
       "thumbnail": "",
@@ -41,9 +111,11 @@
       "course": "Intro to Robotics (ME 416)",
       "timeline": "Fall 2026",
       "contributions": ["Mechanical", "Programming/Circuitry", "Analysis/Data Processing"],
+      "highlights": [],
       "summary": "Placeholder card for your robotic hair-cutting system. Ready for full details and demo videos.",
       "details": "Ready to populate with FLAME_PyTorch skull registration, Motive/NatNet motion capture, and dual linear actuator control.",
       "role": "",
+      "sections": [],
       "tools": [],
       "outcomes": "",
       "thumbnail": "",
