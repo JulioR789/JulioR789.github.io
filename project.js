@@ -47,13 +47,14 @@ async function loadProject() {
         `
         : "";
 
-    let visualMedia = (project.media || []).filter((m) => m.type === "image" || m.type === "youtube");
+    let imageMedia = (project.media || []).filter((m) => m.type === "image");
+    const videoMedia = (project.media || []).filter((m) => m.type === "youtube");
     const pdfMedia = (project.media || []).filter((m) => m.type === "pdf");
 
     // Automatically fall back to the card thumbnail as the single top image
-    // when no separate images/videos are listed in media
-    if (visualMedia.length === 0 && project.thumbnail) {
-      visualMedia = [
+    // when no separate images or videos are listed in media
+    if (imageMedia.length === 0 && videoMedia.length === 0 && project.thumbnail) {
+      imageMedia = [
         {
           type: "image",
           url: project.thumbnail,
@@ -62,34 +63,40 @@ async function loadProject() {
       ];
     }
 
-    const mediaCountClass =
-      visualMedia.length === 1
+    const imageCountClass =
+      imageMedia.length === 1
         ? "media-count-1"
-        : visualMedia.length === 2
+        : imageMedia.length === 2
         ? "media-count-2"
-        : visualMedia.length === 3
+        : imageMedia.length === 3
         ? "media-count-3"
         : "media-count-many";
 
-    const mediaHtml = visualMedia
-      .map((m) => {
-        if (m.type === "youtube") {
-          return `
-            <figure class="detail-media-item">
-              <iframe class="modal-video" src="${m.url}" allowfullscreen title="${m.caption || project.title}"></iframe>
-              ${m.caption ? `<figcaption class="media-caption">${m.caption}</figcaption>` : ""}
-            </figure>
-          `;
-        }
-        return `
+    const videoCountClass =
+      videoMedia.length === 1 ? "video-count-1" : "video-count-2";
+
+    const imagesHtml = imageMedia
+      .map(
+        (m) => `
           <figure class="detail-media-item">
             <a href="${m.url}" target="_blank" rel="noopener noreferrer" title="Click to view full size">
               <img class="modal-image" src="${m.url}" alt="${m.caption || project.title}" />
             </a>
             ${m.caption ? `<figcaption class="media-caption">${m.caption}</figcaption>` : ""}
           </figure>
-        `;
-      })
+        `
+      )
+      .join("");
+
+    const videosHtml = videoMedia
+      .map(
+        (m) => `
+          <figure class="detail-video-item">
+            <iframe class="modal-video" src="${m.url}" allowfullscreen title="${m.caption || project.title}"></iframe>
+            ${m.caption ? `<figcaption class="media-caption">${m.caption}</figcaption>` : ""}
+          </figure>
+        `
+      )
       .join("");
 
     const pdfHtml = pdfMedia
@@ -129,7 +136,9 @@ async function loadProject() {
 
       ${highlightsHtml}
 
-      ${mediaHtml ? `<div class="detail-media-grid ${mediaCountClass}">${mediaHtml}</div>` : ""}
+      ${imagesHtml ? `<div class="detail-media-grid ${imageCountClass}">${imagesHtml}</div>` : ""}
+
+      ${videosHtml ? `<div class="detail-video-grid ${videoCountClass}">${videosHtml}</div>` : ""}
 
       <div class="detail-section">
         <h3>Overview</h3>
