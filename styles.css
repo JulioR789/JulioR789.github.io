@@ -626,3 +626,42 @@ body {
   height: 190px;
   object-fit: cover;
 }
+
+/* Dedicated Video Row */
+.detail-video-grid {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0.75rem 0 2rem;
+}
+
+.detail-video-grid.video-count-1 {
+  grid-template-columns: 1fr;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.detail-video-grid.video-count-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.detail-video-item {
+  background: rgba(10, 14, 34, 0.75);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem;
+}
+
+.detail-video-item .modal-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  border-radius: 6px;
+  display: block;
+}
+
+@media (max-width: 720px) {
+  .detail-video-grid.video-count-2 {
+    grid-template-columns: 1fr;
+  }
+}
