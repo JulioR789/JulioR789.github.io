@@ -360,6 +360,52 @@
       ]
     },
     {
+      "id": "me360-cartesian-tictactoe",
+      "title": "Autonomous Cartesian Tic-Tac-Toe Machine",
+      "course": "Electromechanical Design (ME 360)",
+      "timeline": "Spring 2026",
+      "contributions": ["Mechanical", "Programming/Circuitry", "Leadership"],
+      "summary": "Custom 2.5-DOF 80/20 aluminum extrusion Cartesian gantry controlled via Python serial G-code to play interactive Tic-Tac-Toe with adjustable AI difficulty and dual-pen actuation.",
+      "highlights": [
+        "Served as project lead—scheduling meetings, pacing deliverables, wiring the motor control board, recording the final demo video, and leading the class presentation.",
+        "Engineered a complete Python + pySerial G-code controller in JupyterLab (COM7 @ 250,000 baud) replacing static Repetier-Host routines with real-time dynamic game logic.",
+        "Implemented a dual-mode Tic-Tac-Toe AI (Hard = 100% optimal win/block/strategic strategy; Easy = 60% optimal / 40% random) using calibrated pen offsets (X = 2.9, Y = 6.5) to draw triangles and squares.",
+        "Designed and 3D-printed the 80/20 aluminum extrusion pin holder with dual-orientation pin holes, screw mounting, and an enlarged rear grip for fast disassembly.",
+        "Calibrated Z-axis pen engage/disengage heights (Z0, Z1, Z2) and 3×3 grid coordinates across extensive physical troubleshooting."
+      ],
+      "details": "For ME 360's Assignment #3 (Cartesian Motion System), our team designed and built a portable, backpack-sized 2.5-DOF gantry system using 80/20 aluminum extrusion, toothed belts, pulleys, stepper motors, and 3D-printed mounts. Rather than running a simple preprogrammed path, we built an interactive machine that physically plays Tic-Tac-Toe against a human opponent using two separate writing implements—drawing triangles for the player and squares for the AI.",
+      "role": "As project lead, I coordinated all in- and out-of-class meetings, tracked team pacing, wired the stepper motors to the control board, recorded the final demo video, and led the presentation. I authored 100% of the Python game and motor-control codebase, drove serial/motor troubleshooting, and designed the 3D-printed 80/20 pin holder. My teammates designed the remaining motor holders and carriage, built the 80/20 frame, and handled physical machining adjustments during final testing.",
+      "sections": [
+        {
+          "heading": "Mechanical Design — 80/20 Pin Holder & Linear Stages",
+          "body": "Each linear stage rode along 80/20 aluminum extrusion slots using a toothed timing belt stretched between a stepper motor mount and an opposite idler pin holder. I designed the 3D-printed pin holder so the 80/20 bar slots cleanly into the center cutout with an optional rear screw hole, dual pin holes on each side for orientation flexibility (ultimately selecting the top hole to match my teammates' motor holder and carriage alignment), and an enlarged rear profile acting as a grip for easy installation and removal."
+        },
+        {
+          "heading": "Moving Beyond Repetier-Host to Python + G-Code",
+          "body": "While the class introduced Repetier-Host for sending preprogrammed motor commands, playing a live game required branching logic based on human input. I built the entire controller in Python (JupyterLab) using pySerial at 250,000 baud on COM7—sending absolute G90/G1 motion commands directly to the board, homing with G92 X0 Y0 Z0, and managing serial timing delays so every move executed smoothly without buffer collisions."
+        },
+        {
+          "heading": "Game Logic, AI Difficulty & Dual-Pen Calibration",
+          "body": "The game takes a human move (boxes 1–9) and uses a rule-based AI that checks for winning moves, blocks player threats, and prioritizes center → corners → edges. To keep games fun instead of always ending in ties, I added an Easy/Hard toggle (Easy plays optimally 60% of the time and randomly 40% of the time). On the hardware side, extensive trial and error dialed in the calibrated offsets between the two writing implements (X_OFFSET = 2.9, Y_OFFSET = 6.5), the 1.0-unit shape size for triangles and squares, and the Z-axis engage/safe-lift positions (Z0 for human pen, Z2 for AI pen, Z1 safe height)."
+        }
+      ],
+      "tools": ["Python", "JupyterLab", "pySerial", "G-Code", "80/20 Aluminum Extrusion", "3D Printing", "Stepper Motors & Belts", "CAD"],
+      "outcomes": "Demonstrated ~90% full gameplay functionality in the recorded prototype video (with final minor adjustments completed for the live class presentation), reliably drawing player triangles and AI squares across the 3×3 grid.",
+      "thumbnail": "assets/images/me360/tictactoe-thumb.jpg",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/images/me360/motorholder.jpg",
+          "caption": "3D-printed 80/20 aluminum extrusion pin holder CAD design"
+        },
+        {
+          "type": "youtube",
+          "url": "https://drive.google.com/file/d/1EEDqyo0VhTDnTsqk0h757rpRT3HudvU8/preview",
+          "caption": "Final Prototype Demo Video — Autonomous Tic-Tac-Toe Machine"
+        }
+      ]
+    },
+    {
       "id": "chem-study-randomizer",
       "title": "Randomized Chemistry Study Script",
       "course": "Personal Projects",
