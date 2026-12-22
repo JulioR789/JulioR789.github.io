@@ -207,7 +207,7 @@
       ],
       "tools": ["Arduino Uno", "C++ / Arduino IDE", "L298N H-Bridge", "HC-SR04 Ultrasonic Sensor", "IR Line-Follower Modules", "Differential Steering", "Tinkercad Circuits"],
       "outcomes": "Successfully demonstrated autonomous tracking, 10 cm obstacle stopping, <3 s recovery, ≥135° turns, and 250 g payload delivery across prototype (75/80) and final demos. Detailed Design Report scored 92/100; Modeling Assignment scored 76/80; Team Problem Definition scored 90/100.",
-      "thumbnail": "",
+      "thumbnail": "assets/images/ek210/line-following-car.jpg",
       "media": [
         {
           "type": "youtube",
@@ -225,6 +225,37 @@
           "caption": "EK 210 Final Report (PDF)"
         }
       ]
+    },
+    {
+      "id": "me358-trammel-of-archimedes",
+      "title": "Trammel of Archimedes (EPIC Machining Project)",
+      "course": "Manufacturing Processes (ME 358)",
+      "timeline": "2025",
+      "contributions": ["Mechanical"],
+      "summary": "Hands-on multi-process manufacturing build at BU EPIC combining laser cutting, drill press operations, manual milling, lathe turning, and assembly tolerances.",
+      "highlights": [
+        "Fabricated a complete 12-part Trammel of Archimedes mechanism across multiple shop machines at BU's Engineering Product Innovation Center (EPIC).",
+        "Machined precision dovetail/T-nut tracks on a manual mill to ensure smooth, low-friction sliding for two aluminum T-nuts.",
+        "Turned the custom brass handle knob on a manual lathe and laser-cut/engraved the red acrylic backing plate and clear arm.",
+        "Drilled and countersunk fasteners on drill presses so all 4 rear and 3 front screws sat completely flush with zero burrs or debris.",
+        "Verified smooth, bidirectional horizontal elliptical motion upon final assembly."
+      ],
+      "details": "As the centerpiece hands-on project for ME 358 (Manufacturing Processes), I built a Trammel of Archimedes mechanism from scratch to gain practical experience across BU EPIC's core fabrication machines. Every component—red engraved backing plate, white slotted guide block, clear acrylic arm, aluminum T-nuts, brass handle knob, and mounting feet—had to fit together with tight surface-finish and flush-fastener tolerances.",
+      "role": "Individual fabrication, machining, finishing, assembly, and functional inspection of all parts.",
+      "sections": [
+        {
+          "heading": "Multi-Process Fabrication Workflow",
+          "body": "The build brought together five distinct manufacturing processes: laser cutting and engraving the red acrylic backing plate and clear arm, drill press operations with multiple bits and countersinks for mounting holes, manual milling to cut the intersecting tracks for the aluminum T-nuts in the white polymer block, and manual lathe machining to shape the brass handle knob. We also observed an injection molding demonstration for the two black plastic stand feet."
+        },
+        {
+          "heading": "Tolerances, Surface Finish & Assembly Checks",
+          "body": "The assessment rubric emphasized clean machining quality: the 4 screws on the back and 3 screws on the front had to sit completely flush to the touch, track edges had to be free of plastic debris and burrs so the aluminum T-nuts glided smoothly, and the clear arm had to be assembled so the knob traced a horizontal ellipse rather than a vertical one. Rotating the handle through multiple cycles in both directions verified smooth, bind-free motion."
+        }
+      ],
+      "tools": ["Manual Mill", "Manual Lathe", "Drill Press", "Laser Cutter / Engraver", "Injection Molding (Demo)", "BU EPIC Shop"],
+      "outcomes": "Completed a smooth-running, multi-material mechanical assembly meeting all part-count, flush-fastener, surface-finish, and horizontal-ellipse motion criteria.",
+      "thumbnail": "assets/images/me358/trammel-thumb.jpg",
+      "media": []
     },
     {
       "id": "chem-study-randomizer",
