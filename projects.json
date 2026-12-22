@@ -304,6 +304,62 @@
       ]
     },
     {
+      "id": "me360-motor-speed-control",
+      "title": "Motor Speed Control & Unstable Bar-Balancing Cart",
+      "course": "Electromechanical Design (ME 360)",
+      "timeline": "Spring 2026",
+      "contributions": ["Mechanical", "Programming/Circuitry", "Leadership"],
+      "summary": "SolidWorks multibody dynamic simulation and Arduino-controlled 12V gear-motor cart engineered to transport a free-standing 1-ft aluminum bar across a 10 ft round trip without toppling.",
+      "highlights": [
+        "Led the team as project lead—coordinating schedules, assembly, testing sessions, and serving as the primary codebase and simulation contributor.",
+        "Modeled the cart and a 1-ft vertical bar in SolidWorks Motion Simulation, tuning wheel diameter to 3.66 in and achieving a 10 s simulated round trip over 7.5 ft.",
+        "Built the physical 4-wheel prototype with 3D-printed wheels wrapped in duct tape for traction, a 12V gear motor, Arduino Uno, and H-bridge power amplifier.",
+        "Diagnosed and fixed toothed-belt slipping by tensioning the motor mount with tape, unlocking consistent velocity-profile tuning.",
+        "Completed a 10 ft out-and-back stop-to-stop run in ~30 s while keeping the unsecured 80/20 aluminum extrusion bar balanced solely by friction."
+      ],
+      "details": "For ME 360 (Electromechanical Design), our team designed, simulated, and built an Arduino-driven cart tasked with transporting a 1-foot vertical 80/20 aluminum extrusion bar across a variable 5–10 ft distance and back—stop to stop—without glue, fasteners, or side supports.",
+      "role": "I served as project lead, keeping the team on schedule and coordinating lab meetups. I ran the SolidWorks multibody dynamic simulation (Deliverable 1), acted as the main contributor to the Arduino codebase, tuned acceleration and max velocity limits across all test trials, and helped drive physical assembly and belt-tension troubleshooting.",
+      "sections": [
+        {
+          "heading": "Deliverable 1 — SolidWorks Multibody Dynamic Simulation",
+          "body": "Before fabricating hardware, I built a CAD model (wheels, centered platform, axle, and a 1-ft vertical bar approximated as 2×2 in) to run motion studies in SolidWorks. Centering the bar on the platform kept the center of mass balanced so forward and reverse accelerations behaved symmetrically. Sweeping wheel diameters landed on 3.66 in as the sweet spot for speed and stability, reaching a record simulated time of 10 seconds for a 7.5 ft out-and-back run and establishing our initial velocity profile concept."
+        },
+        {
+          "heading": "Deliverable 2 — Prototyping, Traction & Belt-Tension Fix",
+          "body": "For the physical competition build, we switched to a 4-wheel layout using a teammate's 3D-printed wheel design paired with the class-provided 12V gear motor, Arduino Uno, H-bridge amplifier, and axle. Early trials exposed two mechanical bottlenecks: smooth 3D-printed wheels lacked grip on the floor (solved by wrapping the circumference in duct tape), and the toothed drive belt kept losing tension and slipping—making early timing runs inconsistent. We resolved the slip by using tape to hold the motor twisted in tension against the belt, immediately restoring repeatable power transmission."
+        },
+        {
+          "heading": "Velocity Profile Tuning & Final Competition Run",
+          "body": "With reliable belt engagement, I iteratively tuned max velocity and acceleration ramps directly in the Arduino sketch. Because the bar was held purely by bottom-face friction, braking and direction reversals were the most delicate phase—pushing acceleration too hard caused immediate toppling on the return leg. Our tuned profile achieved a consistent ~30-second round trip to the 10 ft mark and back to rest."
+        }
+      ],
+      "tools": ["SolidWorks", "Motion Simulation", "Arduino Uno", "H-Bridge Power Amplifier", "12V Gear Motor", "3D Printing", "C++ / Arduino IDE"],
+      "outcomes": "Successfully validated the concept in SolidWorks Motion (10 s for 7.5 ft round trip) and executed a repeatable ~30 s physical 10 ft round-trip run with the unsecured 1-ft aluminum bar remaining upright through stop and reversal.",
+      "thumbnail": "assets/images/me360/finalassembly.jpg",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/images/me360/finalassembly.jpg",
+          "caption": "Final physical 4-wheel cart assembly"
+        },
+        {
+          "type": "image",
+          "url": "assets/images/me360/360drawing.jpg",
+          "caption": "SolidWorks engineering drawing (3.66 in wheels)"
+        },
+        {
+          "type": "youtube",
+          "url": "https://drive.google.com/file/d/1oQrIURwg0oxKdD-W_8lvfaUyM3giyW2P/preview",
+          "caption": "SolidWorks Multibody Simulation Video"
+        },
+        {
+          "type": "youtube",
+          "url": "https://drive.google.com/file/d/1TYg1d_fT-TNCvyfJB8xOhmhbBirU0h6X/preview",
+          "caption": "Final Class Showcase Video (~30 s, 10 ft round trip)"
+        }
+      ]
+    },
+    {
       "id": "chem-study-randomizer",
       "title": "Randomized Chemistry Study Script",
       "course": "Personal Projects",
