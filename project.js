@@ -47,8 +47,20 @@ async function loadProject() {
         `
         : "";
 
-    const visualMedia = (project.media || []).filter((m) => m.type === "image" || m.type === "youtube");
+    let visualMedia = (project.media || []).filter((m) => m.type === "image" || m.type === "youtube");
     const pdfMedia = (project.media || []).filter((m) => m.type === "pdf");
+
+    // Automatically fall back to the card thumbnail as the single top image
+    // when no separate images/videos are listed in media
+    if (visualMedia.length === 0 && project.thumbnail) {
+      visualMedia = [
+        {
+          type: "image",
+          url: project.thumbnail,
+          caption: project.title
+        }
+      ];
+    }
 
     const mediaCountClass =
       visualMedia.length === 1
