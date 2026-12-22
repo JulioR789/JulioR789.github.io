@@ -47,7 +47,10 @@ async function loadProject() {
         `
         : "";
 
-    const mediaHtml = (project.media || [])
+    const visualMedia = (project.media || []).filter((m) => m.type === "image" || m.type === "youtube");
+    const pdfMedia = (project.media || []).filter((m) => m.type === "pdf");
+
+    const mediaHtml = visualMedia
       .map((m) => {
         if (m.type === "youtube") {
           return `
@@ -57,18 +60,29 @@ async function loadProject() {
             </figure>
           `;
         }
-        if (m.type === "image") {
-          return `
-            <figure class="detail-media-item">
-              <a href="${m.url}" target="_blank" rel="noopener noreferrer" title="Click to view full size">
-                <img class="modal-image" src="${m.url}" alt="${m.caption || project.title}" />
-              </a>
-              ${m.caption ? `<figcaption class="media-caption">${m.caption}</figcaption>` : ""}
-            </figure>
-          `;
-        }
-        return "";
+        return `
+          <figure class="detail-media-item">
+            <a href="${m.url}" target="_blank" rel="noopener noreferrer" title="Click to view full size">
+              <img class="modal-image" src="${m.url}" alt="${m.caption || project.title}" />
+            </a>
+            ${m.caption ? `<figcaption class="media-caption">${m.caption}</figcaption>` : ""}
+          </figure>
+        `;
       })
+      .join("");
+
+    const pdfHtml = pdfMedia
+      .map(
+        (m) => `
+          <div class="detail-section pdf-section">
+            <div class="pdf-header">
+              <h3>${m.caption || "Project Report (PDF)"}</h3>
+              <a href="${m.url}" target="_blank" rel="noopener noreferrer" class="pdf-open-link">Open PDF in New Tab ↗</a>
+            </div>
+            <iframe class="pdf-viewer" src="${m.url}" title="${m.caption || project.title}"></iframe>
+          </div>
+        `
+      )
       .join("");
 
     const sectionsHtml = (project.sections || [])
@@ -116,6 +130,8 @@ async function loadProject() {
           ? `<div class="detail-section"><h3>Outcomes &amp; Results</h3><p>${project.outcomes}</p></div>`
           : ""
       }
+
+      ${pdfHtml}
     `;
   } catch (err) {
     container.innerHTML = `<p class="muted">Error loading project details.</p>`;
