@@ -1,0 +1,53 @@
+{
+  "contributions": [
+    "Mechanical",
+    "Programming/Circuitry",
+    "Analysis/Data Processing",
+    "Leadership"
+  ],
+  "courses": [
+    "Intro to Programming (EK 121/122)",
+    "Intro to Engineering (EK 131)",
+    "Intro to CAD (ME 357)",
+    "Engineering Mechanics (EK 301)",
+    "Intro to Engineering Design (EK 210)",
+    "Manufacturing Processes (ME 358)",
+    "Measurements & Instrumentation (ME 310)",
+    "Electromechanical Design (ME 360)",
+    "Senior Design (ME 460/462)",
+    "Deep Learning (EC 523)",
+    "Automation Machining (ME 345)",
+    "Intro to Robotics (ME 416)",
+    "Personal Projects"
+  ],
+  "projects": [
+    {
+      "id": "senior-design-fire",
+      "title": "Fire Detection & Alert Delivery System",
+      "course": "Senior Design (ME 460/462)",
+      "timeline": "Fall 2026 – Spring 2027",
+      "contributions": ["Mechanical", "Programming/Circuitry", "Leadership"],
+      "summary": "Placeholder card for your Senior Design capstone project. We'll expand full specs, metrics, and media next.",
+      "details": "Ready to populate with SDR milestones, CAD renders, system architecture, and test videos.",
+      "role": "",
+      "tools": [],
+      "outcomes": "",
+      "thumbnail": "",
+      "media": []
+    },
+    {
+      "id": "hair-cutting-robot",
+      "title": "Hair-Cutting Robot",
+      "course": "Intro to Robotics (ME 416)",
+      "timeline": "Fall 2026",
+      "contributions": ["Mechanical", "Programming/Circuitry", "Analysis/Data Processing"],
+      "summary": "Placeholder card for your robotic hair-cutting system. Ready for full details and demo videos.",
+      "details": "Ready to populate with FLAME_PyTorch skull registration, Motive/NatNet motion capture, and dual linear actuator control.",
+      "role": "",
+      "tools": [],
+      "outcomes": "",
+      "thumbnail": "",
+      "media": []
+    }
+  ]
+}
