@@ -164,9 +164,14 @@
       "thumbnail": "assets/images/ek301/truss-diagram.jpg",
       "media": [
         {
-          "type": "image",
-          "url": "assets/images/ek301/truss-diagram.jpg",
-          "caption": "Final 'Gurt: Yo' truss diagram with joint coordinates and member lengths"
+          "type": "pdf",
+          "url": "assets/pdfs/ek301-preliminary-report.pdf",
+          "caption": "Preliminary Design Report (PDF)"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/ek301-final-report.pdf",
+          "caption": "Final Design Report (PDF)"
         }
       ]
     },
