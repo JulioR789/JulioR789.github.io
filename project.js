@@ -53,15 +53,17 @@ async function loadProject() {
           return `
             <figure class="detail-media-item">
               <iframe class="modal-video" src="${m.url}" allowfullscreen title="${m.caption || project.title}"></iframe>
-              ${m.caption ? `<figcaption class="muted media-caption">${m.caption}</figcaption>` : ""}
+              ${m.caption ? `<figcaption class="media-caption">${m.caption}</figcaption>` : ""}
             </figure>
           `;
         }
         if (m.type === "image") {
           return `
             <figure class="detail-media-item">
-              <img class="modal-image" src="${m.url}" alt="${m.caption || project.title}" />
-              ${m.caption ? `<figcaption class="muted media-caption">${m.caption}</figcaption>` : ""}
+              <a href="${m.url}" target="_blank" rel="noopener noreferrer" title="Click to view full size">
+                <img class="modal-image" src="${m.url}" alt="${m.caption || project.title}" />
+              </a>
+              ${m.caption ? `<figcaption class="media-caption">${m.caption}</figcaption>` : ""}
             </figure>
           `;
         }
