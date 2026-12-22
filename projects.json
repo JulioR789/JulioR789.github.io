@@ -56,8 +56,14 @@
       ],
       "tools": ["MATLAB", "Classification Learner App", "Statistical Analysis", "Data Preprocessing"],
       "outcomes": "Final deliverable scores: Deliverable A (5/5), Deliverable B (20/20), Deliverable C (20/20), Deliverable D (28.5/30) — 73.5/75 (98%). The only deduction (-1.5 pts) was for omitting a correlation coefficient.",
-      "thumbnail": "",
-      "media": []
+      "thumbnail": "assets/images/ek122/matlab-code.jpg",
+      "media": [
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/ek122-deliverable-d.pdf",
+          "caption": "Final Project Deliverable D Report (PDF)"
+        }
+      ]
     },
     {
       "id": "ek131-temp-sensing-box",
