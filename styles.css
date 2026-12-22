@@ -557,3 +557,45 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Embedded PDF Viewer */
+.pdf-section {
+  margin-top: 2rem;
+}
+
+.pdf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.pdf-header h3 {
+  margin-bottom: 0;
+}
+
+.pdf-open-link {
+  font-size: 0.85rem;
+  color: #a5b4fc;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(79, 124, 255, 0.1);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.pdf-open-link:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.pdf-viewer {
+  width: 100%;
+  height: 680px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #0b0f26;
+}
