@@ -35,6 +35,18 @@ async function loadProject() {
       .map((c) => `<span class="tag tag-${c}">${c}</span>`)
       .join("");
 
+    const highlightsHtml =
+      project.highlights && project.highlights.length
+        ? `
+          <div class="detail-highlights">
+            <h3>Key Highlights</h3>
+            <ul>
+              ${project.highlights.map((h) => `<li>${h}</li>`).join("")}
+            </ul>
+          </div>
+        `
+        : "";
+
     const mediaHtml = (project.media || [])
       .map((m) => {
         if (m.type === "youtube") {
@@ -57,6 +69,17 @@ async function loadProject() {
       })
       .join("");
 
+    const sectionsHtml = (project.sections || [])
+      .map(
+        (s) => `
+          <div class="detail-section">
+            <h3>${s.heading}</h3>
+            <p>${s.body}</p>
+          </div>
+        `
+      )
+      .join("");
+
     const toolsHtml =
       project.tools && project.tools.length
         ? `<div class="detail-section"><h3>Tools &amp; Technologies</h3><p class="muted">${project.tools.join(" · ")}</p></div>`
@@ -66,6 +89,8 @@ async function loadProject() {
       <span class="course-badge">${project.course}${project.timeline ? ` · ${project.timeline}` : ""}</span>
       <h1 class="detail-title">${project.title}</h1>
       <div class="tags detail-tags">${tags}</div>
+
+      ${highlightsHtml}
 
       ${mediaHtml ? `<div class="detail-media-grid">${mediaHtml}</div>` : ""}
 
@@ -79,6 +104,8 @@ async function loadProject() {
           ? `<div class="detail-section"><h3>Role &amp; Contributions</h3><p>${project.role}</p></div>`
           : ""
       }
+
+      ${sectionsHtml}
 
       ${toolsHtml}
 
