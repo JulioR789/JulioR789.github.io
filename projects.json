@@ -95,27 +95,27 @@
         {
           "type": "image",
           "url": "assets/images/ek131/assembly.png",
-          "caption": "Full Onshape assembly of the temperature sensing box showing top display, rocker switch, status LEDs, buzzer, USB/barrel ports, and mounting flanges."
+          "caption": "Full Onshape assembly"
         },
         {
           "type": "image",
           "url": "assets/images/ek131/battery-holder.png",
-          "caption": "Custom 3D-printed snap-fit battery holder designed in Onshape with embossed 'J. R.' initials and mounting holes."
+          "caption": "Custom 3D-printed battery holder ('J. R.')"
         },
         {
           "type": "image",
           "url": "assets/images/ek131/housing.png",
-          "caption": "Modified plastic enclosure housing showing machined cutouts for the switch, ports, buzzer, sensor, and status LEDs."
+          "caption": "Modified enclosure housing"
         },
         {
           "type": "image",
           "url": "assets/images/ek131/lid.png",
-          "caption": "Enclosure top lid modeled with the rectangular display cutout and countersunk fastener holes."
+          "caption": "Top lid with display cutout"
         },
         {
           "type": "image",
           "url": "assets/images/ek131/acrylic-plate.png",
-          "caption": "Laser-cut internal acrylic mounting plate designed to secure the Arduino Uno R3 and custom battery holder."
+          "caption": "Laser-cut acrylic plate"
         }
       ]
     },
@@ -155,8 +155,14 @@
       ],
       "tools": ["MATLAB", "Static Equilibrium Analysis", "Uncertainty Propagation", "Acrylic Fabrication", "Mechanical Testing"],
       "outcomes": "Final Design Report scored 90/100 (Preliminary Design Report: 82/100). Successfully validated MATLAB predictions against hand calculations and built a cost-optimized 32 oz-rated truss meeting span constraints.",
-      "thumbnail": "",
-      "media": []
+      "thumbnail": "assets/images/ek301/truss-diagram.jpg",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/images/ek301/truss-diagram.jpg",
+          "caption": "Final 'Gurt: Yo' truss diagram with joint coordinates and member lengths"
+        }
+      ]
     },
     {
       "id": "chem-study-randomizer",
@@ -184,7 +190,7 @@
       ],
       "tools": ["Python"],
       "outcomes": "Broke sequential memorization during high-stakes exam prep and reinforced using code as a fast, everyday problem-solving tool.",
-      "thumbnail": "",
+      "thumbnail": "assets/images/personal/python-code.jpg",
       "media": []
     },
     {
