@@ -123,3 +123,64 @@
     }
   ]
 }
+
+    {
+      "id": "ek131-temp-sensing-box",
+      "title": "Arduino Temperature Sensing Box",
+      "course": "Intro to Engineering (EK 131)",
+      "timeline": "Fall 2023",
+      "contributions": ["Mechanical", "Programming/Circuitry"],
+      "summary": "Standalone temperature-monitoring enclosure machined at BU EPIC with a custom 3D-printed battery holder, laser-cut acrylic mounting plate, soldered sensor/alarm circuitry, and Arduino Uno R3 control.",
+      "highlights": [
+        "Machined and modified a raw plastic enclosure at BU's Engineering Product Innovation Center (EPIC) to fit switches, LEDs, buzzer, sensor, and ports.",
+        "Modeled, 3D-printed, and troubleshot a custom snap-fit battery holder embossed with my initials (J. R.) mounted onto a laser-cut acrylic internal plate.",
+        "Wired and soldered an Arduino Uno R3 to a temperature sensor, dual status LEDs (constant green, flashing red alarm), piezo buzzer, and top-mounted LCD readout.",
+        "Programmed continuous temperature calculation from the sensor's datasheet with configurable threshold alerts and a custom 8-bit Mario startup theme."
+      ],
+      "details": "As the capstone hands-on build for EK 131 (Intro to Engineering), I fabricated a self-contained temperature sensing box from a blank plastic enclosure, combining foundational CAD in Onshape, subtractive/additive manufacturing at EPIC, soldering, and embedded Arduino programming.",
+      "role": "Individual fabrication and integration of the enclosure, 3D-printed battery mount, laser-cut acrylic plate, soldered wiring harness, and Arduino firmware (with collaborative creative touches on startup audio).",
+      "sections": [
+        {
+          "heading": "Mechanical Fabrication & CAD (Onshape + EPIC)",
+          "body": "Starting from a plastic housing that only came with basic square/rectangular cutouts, I used machines at BU's EPIC facility to drill and finish the remaining holes for the rocker switch, green/red LEDs, piezo buzzer, and temperature sensor. Inside the housing, I designed a laser-cut acrylic mounting plate to organize the internal electronics and modeled a custom 3D-printed battery holder in Onshape embossed with my initials ('J. R.'), iterating on print settings and tolerances to get a clean snap fit."
+        },
+        {
+          "heading": "Circuitry & Soldering",
+          "body": "The system ran on an Arduino Uno R3 powered internally via the custom-mounted battery. I soldered jumper leads directly to the green and red LEDs, the piezo buzzer, and the temperature sensor to keep connections secure inside the compact enclosure. The top-mounted display module used standard jumper cables (no soldering) so the lid could be serviced cleanly."
+        },
+        {
+          "heading": "Arduino Firmware & Custom Startup Theme",
+          "body": "Using the temperature sensor's datasheet, I wrote a continuous Arduino script to convert raw sensor readings into live temperature values displayed on the top screen. Under normal conditions, the green LED stayed illuminated; if temperatures drifted outside our configured range, the script triggered a flashing red LED and audible buzzer alert. As a fun personal touch alongside classmates, I also programmed the buzzer to play the 8-bit Mario theme on power-up."
+        }
+      ],
+      "tools": ["Onshape", "Arduino Uno R3", "C++ / Arduino IDE", "3D Printing", "Laser Cutting (Acrylic)", "Soldering", "EPIC Machining"],
+      "outcomes": "Delivered a fully functional, self-contained temperature monitor with real-time readout, threshold-based visual/audio alarms, custom-branded 3D-printed hardware, and a startup melody.",
+      "thumbnail": "assets/images/ek131/assembly.png",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/images/ek131/assembly.png",
+          "caption": "Full Onshape assembly of the temperature sensing box showing top display, rocker switch, status LEDs, buzzer, USB/barrel ports, and mounting flanges."
+        },
+        {
+          "type": "image",
+          "url": "assets/images/ek131/battery-holder.png",
+          "caption": "Custom 3D-printed snap-fit battery holder designed in Onshape with embossed 'J. R.' initials and mounting holes."
+        },
+        {
+          "type": "image",
+          "url": "assets/images/ek131/housing.png",
+          "caption": "Modified plastic enclosure housing showing machined cutouts for the switch, ports, buzzer, sensor, and status LEDs."
+        },
+        {
+          "type": "image",
+          "url": "assets/images/ek131/lid.png",
+          "caption": "Enclosure top lid modeled with the rectangular display cutout and countersunk fastener holes."
+        },
+        {
+          "type": "image",
+          "url": "assets/images/ek131/acrylic-plate.png",
+          "caption": "Laser-cut internal acrylic mounting plate designed to secure the Arduino Uno R3 and custom battery holder."
+        }
+      ]
+    },
