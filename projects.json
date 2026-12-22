@@ -258,6 +258,52 @@
       "media": []
     },
     {
+      "id": "me310-nonlinear-oscillator",
+      "title": "Transduction System for a Weakly Nonlinear Oscillator",
+      "course": "Measurements & Instrumentation (ME 310)",
+      "timeline": "Spring 2026",
+      "contributions": ["Programming/Circuitry", "Analysis/Data Processing", "Leadership"],
+      "summary": "Linear potentiometer transduction circuit, 16-bit LabVIEW/MATLAB DAQ pipeline, sensor calibration, and frequency-response characterization of a driven two-mass spring oscillator.",
+      "highlights": [
+        "Configured the full experimental circuit and DAQ chain: 0.1 V DC excitation across a nichrome linear potentiometer feeding an NI BNC-2090 (16-bit) breakout box into LabVIEW and MATLAB.",
+        "Tuned sampling rates to avoid aliasing and capture full waveforms—1000 samples/s (2 s) for free-oscillation log decrement and 500 samples/s (7 s) across 21 increasing/decreasing frequency steps.",
+        "Performed linear regression calibration (V = -0.1436x + 0.119, S_yx = 4.51 × 10⁻⁴ V) and built the multi-sheet oscillation tracking workbook to tune our test setup.",
+        "Characterized system parameters with full 95% uncertainty propagation: k = 105 ± 9.77 N/m, ω_n = 25.1 ± 1.17 rad/s, ζ = 0.09 ± 0.0135, and peak magnitude ratio M ≈ 5.6 near resonance.",
+        "Identified hysteresis-like divergence between increasing and decreasing frequency sweeps near resonance, consistent with weak nonlinearity and friction effects."
+      ],
+      "details": "For ME 310 (Instrumentation and Theory of Experiments), our 4-person team (Julio Reyes, Vitaly Podvorchan, Malika Malik, Chanwoo Kim) designed and implemented a linear potentiometer transduction system to characterize a driven, weakly nonlinear two-mass mechanical oscillator across static, free-response, and forced frequency-sweep regimes.",
+      "role": "I took point on the lab hardware, DAQ, and presentation—wiring the potentiometer/DAQ circuit, defining test parameters and sampling rates, leading data collection and sensor calibration analysis, building the oscillation tracking sheets and plots from LabVIEW output, authoring the report's Equipment List and Discussion sections, and presenting the Setup, DAQ, Calibration, and Discussion slides.",
+      "sections": [
+        {
+          "heading": "Phase 1 — Instrumentation, Circuitry & DAQ Setup",
+          "body": "The apparatus used a nichrome-wire linear potentiometer attached to the oscillating top collar as a zero-order voltage divider, excited by an Agilent E3631A DC power supply at 0.1 V and routed through a Keysight 34461A multimeter into a National Instruments BNC-2090 16-bit DAQ board. We used LabVIEW to visualize signals in real time and sanity-check sensor noise before logging data in MATLAB. To balance resolution and capture duration, we ran 1000 samples/s for 2 seconds (2000 samples) during fast free-oscillation damping tests and 500 samples/s for 7 seconds (3500 samples) across 21 forced-frequency steps."
+        },
+        {
+          "heading": "Phase 2 — Calibration & Dynamic Tracking Sheets",
+          "body": "Before dynamic testing, we calibrated the potentiometer across 10 known ruler positions from 0.30 m to 0.70 m (250 samples per point). Constant, small standard deviations (0.0004–0.0005 V) justified an unweighted linear fit (V = -0.1436x + 0.119, inverted to x = -6.9617V + 0.8296), with a fit uncertainty of U_p,fit = ±0.00104 V at 95% confidence. Using the LabVIEW outputs, I built a structured multi-sheet tracking workbook to plot position-vs-time waveforms before, near, and after resonance—allowing our team to dial in steady-state wait windows and frequency spacing."
+        },
+        {
+          "heading": "Phase 3 — Results, Hysteresis & Uncertainty",
+          "body": "Static spring deflection yielded k = 104.9 N/m (±9.77 N/m). Logarithmic decrement across free-response releases (excluding the 0.10 m trial due to static friction dominance) produced ζ = 0.09 ± 0.0135 and an experimental natural frequency of ω_n = 25.1 ± 1.17 rad/s—matching the resonance peak observed at ~25 rad/s (M ≈ 5.43–5.78). Comparing increasing and decreasing frequency sweeps revealed slightly higher amplitudes on the downward sweep near resonance, indicating hysteresis-like behavior and weak nonlinearity from static/kinetic friction and energy retention."
+        }
+      ],
+      "tools": ["LabVIEW", "MATLAB", "NI BNC-2090 DAQ (16-bit)", "Linear Potentiometer", "Agilent E3631A", "Keysight 34461A", "Uncertainty Analysis"],
+      "outcomes": "Successfully characterized a weakly nonlinear second-order oscillator across static, transient, and steady-state regimes with full 95% confidence error propagation. Identified practical upgrades including signal filtering and adding a second sensor for direct experimental phase-shift measurement.",
+      "thumbnail": "assets/images/me310/oscillator-setup.jpg",
+      "media": [
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/me310-final-report.pdf",
+          "caption": "ME 310 Final Project Report (PDF)"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/me310-presentation.pdf",
+          "caption": "ME 310 Project Presentation (PDF)"
+        }
+      ]
+    },
+    {
       "id": "chem-study-randomizer",
       "title": "Randomized Chemistry Study Script",
       "course": "Personal Projects",
