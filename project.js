@@ -1,0 +1,96 @@
+async function loadProject() {
+  const container = document.getElementById("project-detail");
+  const params = new URLSearchParams(window.location.search);
+  const projectId = params.get("id");
+
+  if (!projectId) {
+    container.innerHTML = `
+      <h2>Project not specified</h2>
+      <p class="muted" style="margin-top:0.5rem;">
+        Please select a project from the <a href="index.html#projects" style="color:#a5b4fc;">portfolio page</a>.
+      </p>
+    `;
+    return;
+  }
+
+  try {
+    const res = await fetch("projects.json");
+    const data = await res.json();
+    const project = data.projects.find((p) => p.id === projectId);
+
+    if (!project) {
+      container.innerHTML = `
+        <h2>Project not found</h2>
+        <p class="muted" style="margin-top:0.5rem;">
+          We couldn't find a project with ID "${projectId}".
+          Return to the <a href="index.html#projects" style="color:#a5b4fc;">portfolio page</a>.
+        </p>
+      `;
+      return;
+    }
+
+    document.title = `${project.title} | Julio Reyes`;
+
+    const tags = (project.contributions || [])
+      .map((c) => `<span class="tag tag-${c}">${c}</span>`)
+      .join("");
+
+    const mediaHtml = (project.media || [])
+      .map((m) => {
+        if (m.type === "youtube") {
+          return `
+            <figure class="detail-media-item">
+              <iframe class="modal-video" src="${m.url}" allowfullscreen title="${m.caption || project.title}"></iframe>
+              ${m.caption ? `<figcaption class="muted media-caption">${m.caption}</figcaption>` : ""}
+            </figure>
+          `;
+        }
+        if (m.type === "image") {
+          return `
+            <figure class="detail-media-item">
+              <img class="modal-image" src="${m.url}" alt="${m.caption || project.title}" />
+              ${m.caption ? `<figcaption class="muted media-caption">${m.caption}</figcaption>` : ""}
+            </figure>
+          `;
+        }
+        return "";
+      })
+      .join("");
+
+    const toolsHtml =
+      project.tools && project.tools.length
+        ? `<div class="detail-section"><h3>Tools &amp; Technologies</h3><p class="muted">${project.tools.join(" · ")}</p></div>`
+        : "";
+
+    container.innerHTML = `
+      <span class="course-badge">${project.course}${project.timeline ? ` · ${project.timeline}` : ""}</span>
+      <h1 class="detail-title">${project.title}</h1>
+      <div class="tags detail-tags">${tags}</div>
+
+      ${mediaHtml ? `<div class="detail-media-grid">${mediaHtml}</div>` : ""}
+
+      <div class="detail-section">
+        <h3>Overview</h3>
+        <p>${project.details || project.summary}</p>
+      </div>
+
+      ${
+        project.role
+          ? `<div class="detail-section"><h3>Role &amp; Contributions</h3><p>${project.role}</p></div>`
+          : ""
+      }
+
+      ${toolsHtml}
+
+      ${
+        project.outcomes
+          ? `<div class="detail-section"><h3>Outcomes &amp; Results</h3><p>${project.outcomes}</p></div>`
+          : ""
+      }
+    `;
+  } catch (err) {
+    container.innerHTML = `<p class="muted">Error loading project details.</p>`;
+  }
+}
+
+loadProject();
