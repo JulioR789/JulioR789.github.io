@@ -618,6 +618,56 @@
       ]
     },
     {
+      "id": "hair-cutting-robot",
+      "title": "Hair-Cutting Robot — 3D Skull Registration & Actuated Flowbee",
+      "course": "Intro to Robotics (ME 416)",
+      "timeline": "Fall 2026",
+      "contributions": ["Programming/Circuitry", "Analysis/Data Processing", "Leadership"],
+      "summary": "Real-time optical motion capture and FLAME-based 3D skull registration system driving an interrupt-controlled Flowbee telescoping guard; showcased at the RASTIC Reverse Career Fair.",
+      "highlights": [
+        "Built the full FLAME 3D skull-fitting pipeline from 4 phone photos (front, left, right, back) using MediaPipe landmarks and an 85.6 mm ID card reference, slashing optimization memory from 9.25 GiB down to ~10 MB.",
+        "Engineered real-time 6-DOF pose/tilt tracking in Python (`simulate_haircut.py`) combining Motive/NatNet motion capture with ICP skull registration and browser-based haircut simulation.",
+        "Developed interrupt-driven ESP32-WROOM-32E linear actuator firmware with a 40 mm stroke cap (preventing mechanism flexing), Home button, and instant zone transitions across top, sides, back, nape, and no-cut zones.",
+        "Served as designated Scrum Master—scheduling meetings and coordinating deliverables so our team finished ahead of schedule as the only group with a working prototype at the RASTIC Reverse Career Fair."
+      ],
+      "details": "For our ME 416 final project, our 5-person team transformed a vacuum-assisted Flowbee hair cutter into a zone-aware robotic cutting system. Instead of relying on an open-air robotic blade, a handheld Flowbee carries a 3D-printed telescoping guard driven by an ESP32-controlled linear actuator. Optical motion capture tracks the cutter relative to the user's registered 3D skull in real time, automatically adjusting cut length per head zone and retracting in no-cut zones. Repository: https://github.com/JulioR789/ME416HairCuttingRobotSkullDetection",
+      "role": "As Scrum Master, I led scheduling and progress tracking across all 5 team members—allowing us to finish ahead of deadline and bring the only live working prototype to the Sunday RASTIC Reverse Career Fair. Technically, I owned the software and control stack: FLAME 3D head reconstruction, NatNet/Motive mocap registration, the interactive Python haircut simulation, and the ESP32-WROOM-32E actuator firmware (interrupt-driven zone switching, 40 mm cap, and Home button). Our mechanical teammates (Makayla and Aviva) handled CAD and 3D printing for the telescoping guard, while Utkarsh contributed skull-zone mapping and Bennett worked on initial mocap tracking.",
+      "sections": [
+        {
+          "heading": "Phase 1 — FLAME 3D Skull Fitting & Zone Mapping",
+          "body": "Instead of fragile photo stitching, I adapted the FLAME_PyTorch 2020 model to modern Python/PyTorch using four standard views (front, left, right, back) and MediaPipe face landmarks scaled by an 85.6 mm ID card held on the forehead. Relaxing strict triangle-matching constraints dropped fitting memory from 9.25 GiB to ~10 MB; enforcing left-right symmetry, clamping shape parameters within ±1.8σ, tuning focal length, and capping edge lengths at 30 mm eliminated inverted/elongated meshes. With manual ear and nape clicks, we mapped the scalp into distinct cutting and no-cut zones (top, sides, back, nape, ears, face) with a 3 mm safety margin."
+        },
+        {
+          "heading": "Phase 2 — Optical Motion Capture & Interactive Simulation",
+          "body": "To validate zone detection before cutting real hair, I built a browser-based Python simulation (`simulate_haircut.py`) featuring a draggable cutter, haircut presets, and rotation vs. cutting mode toggles. For live hardware integration in BU's motion capture lab, I resolved NatNetClient and ICP registration issues to stream real-time 6-DOF pose and tilt tracking relative to the user's registered skull."
+        },
+        {
+          "heading": "Phase 3 — Interrupt-Driven ESP32 Actuator Control & Showcase",
+          "body": "To make the telescoping guard respond immediately as the cutter crossed zone boundaries, I replaced queued actuator commands with interrupt-driven zone updates on an ESP32-WROOM-32E, added a Home button, fixed nape-to-back goto transitions, and capped stroke at 40 mm (down from 60 mm) to prevent flexing. Finishing early allowed us to showcase the only working prototype at the RASTIC Reverse Career Fair (the Sunday before final submission) and perform a live haircut demo during our final showcase."
+        }
+      ],
+      "tools": ["PyTorch / FLAME", "MediaPipe", "Python", "Motive / NatNet Mocap", "ESP32-WROOM-32E", "Linear Actuator", "3D Printing", "GitHub"],
+      "outcomes": "Presented the only working prototype at the RASTIC Reverse Career Fair ahead of the final deadline, completed live haircut testing with the professor during the final showcase, and published the full reconstruction and simulation repo on GitHub.",
+      "thumbnail": "assets/images/me416/HaircuttingRobotSim.jpg",
+      "media": [
+        {
+          "type": "youtube",
+          "url": "https://drive.google.com/file/d/15zDOzkpy-b8tIKMxhqMDhIxc2wvknkZA/preview",
+          "caption": "Interactive Hair-Cutting Robot Simulation Video"
+        },
+        {
+          "type": "youtube",
+          "url": "https://drive.google.com/file/d/1uAyTJpZfCSvwu30yIotq394NMt7-xTUi/preview",
+          "caption": "Final Showcase — Live Haircut Timelapse"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/me416-haircut-planning.pdf",
+          "caption": "Project Planning & Team Documentation (PDF)"
+        }
+      ]
+    },
+    {
       "id": "chem-study-randomizer",
       "title": "Randomized Chemistry Study Script",
       "course": "Personal Projects",
@@ -655,22 +705,6 @@
       "highlights": [],
       "summary": "Placeholder card for your Senior Design capstone project. We'll expand full specs, metrics, and media next.",
       "details": "Ready to populate with SDR milestones, CAD renders, system architecture, and test videos.",
-      "role": "",
-      "sections": [],
-      "tools": [],
-      "outcomes": "",
-      "thumbnail": "",
-      "media": []
-    },
-    {
-      "id": "hair-cutting-robot",
-      "title": "Hair-Cutting Robot",
-      "course": "Intro to Robotics (ME 416)",
-      "timeline": "Fall 2026",
-      "contributions": ["Mechanical", "Programming/Circuitry", "Analysis/Data Processing"],
-      "highlights": [],
-      "summary": "Placeholder card for your robotic hair-cutting system. Ready for full details and demo videos.",
-      "details": "Ready to populate with FLAME_PyTorch skull registration, Motive/NatNet motion capture, and dual linear actuator control.",
       "role": "",
       "sections": [],
       "tools": [],
