@@ -783,3 +783,71 @@ body {
     padding: 1.25rem;
   }
 }
+
+/* Hero Two-Column Layout with Resume Preview */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(270px, 340px);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-resume {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.hero-resume-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(14, 20, 48, 0.9);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.hero-resume-links {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.hero-resume-links a {
+  color: #a5b4fc;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.hero-resume-links a:hover {
+  color: var(--text);
+}
+
+.hero-resume-preview {
+  height: 300px;
+  background: #0b0f26;
+}
+
+.hero-resume-preview iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-resume {
+    max-width: 420px;
+  }
+}
