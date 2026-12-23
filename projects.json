@@ -518,6 +518,56 @@
       ]
     },
     {
+      "id": "me416-rasticrane-build",
+      "title": "RASTICrane — Laser-Cut 3-DOF Robot Arm Build",
+      "course": "Intro to Robotics (ME 416)",
+      "timeline": "Fall 2026",
+      "contributions": ["Mechanical", "Programming/Circuitry"],
+      "summary": "Solo build of a laser-cut MeArm-derived 3-DOF desktop robot arm with custom-soldered ESP32-S3 perfboard electronics, low-friction eyelet joints, and LEDC PWM servo control.",
+      "highlights": [
+        "Laser-cut all 22 custom-engraved birch wood linkage parts (plus acrylic PCB mount) spanning Base, Cab, Boom, Rigging, and Effector sub-assemblies.",
+        "Assembled precision low-friction pivots using brass eyelets, PTFE washers, M2.5 locknuts, and T-slot captive nut joints.",
+        "Hand-soldered the ESP32-S3 SuperMini control PCB onto a 30×70 perfboard with male/female headers, 5V/GND power bridging, and servo header rails.",
+        "Brought up three servos (two 180° arm servos and one 300° base servo) on pins 9, 10, and 11 using Arduino LEDC PWM with USB CDC enabled on boot."
+      ],
+      "details": "As a foundational solo project in ME 416 (Introduction to Robotics), I fabricated, wired, assembled, and programmed the RASTICrane v1.0—a pocket-sized 3-DOF robotic arm forked from the open-source MeArm v3.0 architecture. Building the arm from scratch served as the hardware platform for later kinematics, computer vision, and automated stamping labs.",
+      "role": "Solo builder — handled laser-cutting preparation and fabrication, mechanical sub-assembly, perfboard soldering, servo centering/installation, and ESP32-S3 firmware bring-up.",
+      "sections": [
+        {
+          "heading": "Mechanical Fabrication & Sub-Assemblies",
+          "body": "Starting from vector cut/engrave files, I laser-cut all 22 wooden linkage components (personalized with 'Julio R' engraving) and assembled the arm across five sub-assemblies: Base, Cab, Boom, Rigging (both rigging and boom sides), and Effector. Every rotating pivot followed a strict stack-up—bolt head, eyelet lip, wood links separated by PTFE washers, and an M2.5 locknut—to minimize slop and friction while allowing smooth motion."
+        },
+        {
+          "heading": "Custom Perfboard Soldering & Electronics",
+          "body": "Rather than relying on a breadboard, I hand-soldered an ESP32-S3 SuperMini onto a perfboard with female headers, servo pin rails, bridged power/ground buses, and 28ga red/black power jumpers. The board mounted directly onto the clear acrylic cab base plate."
+        },
+        {
+          "heading": "Servo Bring-Up & LEDC PWM Control",
+          "body": "Before mechanically attaching the arms, I centered all three servos (two 180° and one 300°) to 1500 µs and configured the Arduino IDE as an ESP32S3 Dev Module with USB CDC On Boot enabled. Because the standard esp32servo library has a known bug on the S3, I drove pins 9, 10, and 11 directly via the ESP32 LEDC peripheral to verify full, smooth limit sweeps."
+        }
+      ],
+      "tools": ["Laser Cutting", "ESP32-S3 SuperMini", "Arduino IDE (LEDC PWM)", "Soldering / Perfboard", "Onshape CAD", "M2.5 Fasteners & PTFE Washers"],
+      "outcomes": "Delivered a fully functional, calibrated 3-DOF desktop robotic arm ready for inverse kinematics, AprilTag vision tracking, and autonomous stamping tasks.",
+      "thumbnail": "assets/images/me416/rasticrane.jpg",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/images/me416/rasticrane-cad-layout.png",
+          "caption": "2D laser-cut component layout (22 wood + acrylic parts)"
+        },
+        {
+          "type": "image",
+          "url": "assets/images/me416/rasticrane-cad-assembly.png",
+          "caption": "3D CAD assembly of the RASTICrane linkage"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/me416-rasticrane-manual.pdf",
+          "caption": "RASTICrane v1.0-416 Assembly Manual (PDF)"
+        }
+      ]
+    },
+    {
       "id": "chem-study-randomizer",
       "title": "Randomized Chemistry Study Script",
       "course": "Personal Projects",
