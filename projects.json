@@ -530,7 +530,7 @@
         "Hand-soldered the ESP32-S3 SuperMini control PCB onto a 30×70 perfboard with male/female headers, 5V/GND power bridging, and servo header rails.",
         "Brought up three servos (two 180° arm servos and one 300° base servo) on pins 9, 10, and 11 using Arduino LEDC PWM with USB CDC enabled on boot."
       ],
-      "details": "As a foundational solo project in ME 416 (Introduction to Robotics), I fabricated, wired, assembled, and programmed the RASTICrane v1.0—a pocket-sized 3-DOF robotic arm forked from the open-source MeArm v3.0 architecture. Building the arm from scratch served as the hardware platform for later kinematics, computer vision, and automated stamping labs.",
+      "details": "As a foundational solo project in ME 416 (Introduction to Robotics), I fabricated, wired, assembled, and programmed the RASTICrane v1.0—a pocket-sized 3-DOF robotic arm forked from the open-source MeArm v3.0 architecture. Building the arm from scratch served as the hardware platform for later kinematics, computer vision, and automated stamping tasks.",
       "role": "Solo builder — handled laser-cutting preparation and fabrication, mechanical sub-assembly, perfboard soldering, servo centering/installation, and ESP32-S3 firmware bring-up.",
       "sections": [
         {
@@ -559,11 +559,6 @@
           "type": "image",
           "url": "assets/images/me416/rasticrane-cad-assembly.png",
           "caption": "3D CAD assembly of the RASTICrane linkage"
-        },
-        {
-          "type": "pdf",
-          "url": "assets/pdfs/me416-rasticrane-manual.pdf",
-          "caption": "RASTICrane v1.0-416 Assembly Manual (PDF)"
         }
       ]
     },
