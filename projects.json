@@ -563,6 +563,61 @@
       ]
     },
     {
+      "id": "me416-automated-stamping-machine",
+      "title": "Automated Letter-Stamping Machine (RASTICrane)",
+      "course": "Intro to Robotics (ME 416)",
+      "timeline": "Fall 2026",
+      "contributions": ["Mechanical", "Programming/Circuitry", "Analysis/Data Processing"],
+      "summary": "Autonomous pick-and-place stamping system integrating AprilTag vision, table homography, planar inverse kinematics, and magnetic tool-head release to spell names along an arc.",
+      "highlights": [
+        "Built a Python/OpenCV/serial control script translating camera-detected AprilTag poses (base, ink pad, paper, and stamp rack) into automated servo sequences with magnetic pick-and-wipe release.",
+        "Implemented sequential multi-letter string mode: once tuned, typing any name automatically calculates radial arc offsets and executes pick → ink → press → return cycles.",
+        "Quantified an end-to-end error budget comparing pre-run predictions (2.17 mm RSS) against measured landing misses—identifying base-servo linear extrapolation as the dominant error source.",
+        "Measured and logged full 5-letter ('JULIO') and 6-letter ('DANIEL') runs, comparing radial vs. tangential miss and orientation fanning across two independently built arms."
+      ],
+      "details": "For ME 416 Lab 2, we transformed our RASTICranes into autonomous pick-and-place stamping machines. With no hand-measured runtime coordinates, the arm uses a camera and AprilTags (tag36h11) to locate the stamp rack, ink pad, and paper sheet, picks up rubber stamps via a magnetic end effector, inks them, presses them onto the paper along an arc, and parks each stamp back in its slot using an outward wiping motion.",
+      "role": "My partner and I developed our hardware/software implementations independently and combined our results and error analysis in the final report. I wrote and tuned my Python/OpenCV/serial controller for sequential multi-letter stamping, ran full calibration and stamping trials on my crane ('JULIO'), measured all landing coordinates/misses, and co-authored the Lab 2 report.",
+      "sections": [
+        {
+          "heading": "Vision Pipeline & Magnetic Pick-and-Place",
+          "body": "Using a two-tag midpoint reference on the semicircular stamp rack (8° spacing per well from Onshape) plus dynamic AprilTags on the base, ink pad, and paper, the Python script maps pixels to world coordinates [U, V, W] through a table homography H. For every letter, the arm executes a full pick → retract → ink → press → return → outward wipe release sequence using a magnet that snaps onto each stamp's steel disc."
+        },
+        {
+          "heading": "Automated Multi-Letter Sequencing",
+          "body": "Once single-letter pick/ink/press motions were tuned, I built a sequential string mode that accepts desired letters and automatically steps through radial arc offsets (constant radius ρ, increasing azimuth φ). Because the 3-DOF arm has no wrist joint, each stamp rotates naturally by θ0,press − θ0,pick about the vertical axis, causing letters to fan radially along the arc."
+        },
+        {
+          "heading": "Error Budget & Two-Arm Comparison",
+          "body": "Pre-run calibration predicted a 2.17 mm RSS miss (reprojection: 0.20 mm, tag corners through H: 1.59 mm, parallax: 0.14 mm, servo fit: 1.45 mm). Actual measured misses averaged 13.03 mm (RMS 13.49 mm) on my crane and 6.18 mm (RMS 7.73 mm) on my partner's crane. Decomposing the error showed radial error stayed small (-1.4 mm on Daniel's arm), while tangential error grew steeply with base angle—pinpointing base-servo extrapolation beyond the linear fit window as the primary culprit."
+        }
+      ],
+      "tools": ["Python", "OpenCV", "AprilTags (tag36h11)", "pySerial", "Inverse Kinematics", "Homography Calibration", "ESP32-S3"],
+      "outcomes": "Successfully stamped the full 'JULIO' sequence autonomously in an unbroken run, documented complete error-budget and radial orientation predictions, and compared build-to-build variance across two independent RASTICrane arms.",
+      "thumbnail": "assets/images/me416/stampmachineassembly.jpg",
+      "media": [
+        {
+          "type": "image",
+          "url": "assets/images/me416/stampmachineassembly.jpg",
+          "caption": "CAD assembly of the RASTICrane automated stamping station"
+        },
+        {
+          "type": "image",
+          "url": "assets/images/me416/JulioCranePaperFinal.jpg",
+          "caption": "Final stamped sheet with measured misses (mm) for 'JULIO'"
+        },
+        {
+          "type": "youtube",
+          "url": "https://drive.google.com/file/d/1aysyrHSS7He72w0eVECAMp7MxAi1f0uY/preview",
+          "caption": "Final Automated Stamping Demo Video ('JULIO')"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/me416-lab2-report.pdf",
+          "caption": "ME 416 Lab 2: The Stamp Machine Report (PDF)"
+        }
+      ]
+    },
+    {
       "id": "chem-study-randomizer",
       "title": "Randomized Chemistry Study Script",
       "course": "Personal Projects",
