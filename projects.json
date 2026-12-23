@@ -668,6 +668,67 @@
       ]
     },
     {
+      "id": "senior-design-fire",
+      "title": "Autonomous Wildfire Detection Drone & Solar Charging Station (In Progress)",
+      "course": "Senior Design (ME 460/462)",
+      "timeline": "Fall 2026 – Spring 2027 (In Progress)",
+      "contributions": ["Programming/Circuitry", "Analysis/Data Processing", "Leadership"],
+      "summary": "In-progress senior capstone developing a 4+1 fixed-wing VTOL patrol aircraft with thermal/RGB wildfire detection, MAVLink alert delivery, and an autonomous solar charging dock.",
+      "highlights": [
+        "Leading planning and research for the onboard wildfire detection and alert-delivery pipeline (FLIR Lepton 3.1R thermal + Pi Camera Module 3 RGB → Raspberry Pi 4B → MAVLink 2 over SiK 915 MHz).",
+        "Owning key functional/performance requirements: thermal hotspot detection (F1), smoke plume detection (F2), geolocated fire coordinates (F3), ≤30 s alert latency (P1), and <200 ms live-video latency (P12).",
+        "Sized the thermal detection geometry at 100 m altitude (95° HFOV spanning 218.26 m swath, ~1.36 m/px across 160 columns, ~1.47 px for a 2 m × 2 m heat source) to anchor Spring 2027 controlled-target testing.",
+        "Completed PDR (selected Concept D: 4+1 Fixed-Wing VTOL with solar station, weighted score 7.70/10) and SDR (quadcopter critical-item prototype flew 213.7 m autonomously in AUTO mode with 95% of samples within 0.33 m cross-track error).",
+        "Active Spring 2027 roadmap: complete full VTOL airframe build, thermal/smoke detection bench tests, and end-to-end mock-fire mission validation by May 2027."
+      ],
+      "details": "As a two-semester Senior Design capstone (Group 283b), our 6-person team is designing, building, and testing an autonomous wildfire patrol loop consisting of a 4+1 fixed-wing VTOL aircraft, a ground-control station, and a solar-powered conductive charging dock. The project is currently in progress, transitioning from our Fall 2026 System Definition Review (SDR) into Spring 2027 fabrication, bench testing, and flight validation.",
+      "role": "My primary focus is planning, research, and systems ownership for the fire detection model, thermal/visible sensing stack, and telemetry/alert-delivery architecture. I own requirements F1–F3, P1, and P12, developed the Fall/Spring verification tables (Appendix I), and am leading the upcoming thermal threshold/CV pipeline and MAVLink alert packet integration on the Raspberry Pi 4B.",
+      "sections": [
+        {
+          "heading": "Phase 1 — Preliminary Design Review (PDR): Concept Down-Selection",
+          "body": "Evaluating four concepts against a 18-criterion weighted decision matrix (coverage per flight, endurance, charging time, wind tolerance, scalability, and cost), we selected Concept D—a 4+1 fixed-wing VTOL with a solar ground charging station (7.70/10). The fixed wing delivers the cruise efficiency needed for ≥3 km² unique ground coverage per 35-minute patrol, while four vertical lift rotors eliminate runway requirements and enable precision docking."
+        },
+        {
+          "heading": "Phase 2 — System Definition Review (SDR) & Prototype Validation",
+          "body": "To de-risk autonomous navigation before building the full VTOL airframe, the team flew a quadcopter critical-item prototype on November 27, 2026 using the Corvon H743v1 flight controller, GPS, and ArduCopter 4.7.3. In gusts up to 22 mph, it completed a 213.7 m route in AUTO mode with zero pilot corrections—holding 95% of 1,178 transit samples within 0.33 m of the planned track. In parallel, the team completed OpenVSP/VSPAERO aerodynamic sizing, Ansys Fluent CFD-to-FEA wing structural analysis (SF 4.58 skin / 14.2 spars), propulsion/endurance energy modeling (90.6 Wh for 35 min), and a 100 W solar dock design."
+        },
+        {
+          "heading": "Phase 3 — Fire Detection Pipeline Planning & Next Steps (Spring 2027)",
+          "body": "On the detection side, the architecture pairs a radiometric FLIR Lepton 3.1R (via PureThermal breakout over SPI/I²C) with a Raspberry Pi Camera Module 3 (CSI) on a Raspberry Pi 4B. At capture, the onboard computer fuses pixel detections with aircraft pose, attitude, and altitude to project fire coordinates onto the ground and transmit MAVLink 2 alerts via the flight controller and 915 MHz SiK telemetry radio. Next semester, I will move from architecture planning into building and bench-testing the detection algorithm, validating thermal/smoke targets at 100 m (targeting ≥90% detection, ≤5% false positives, ≤20 m RMS error, ≤30 s alert delay), and running full integrated mock-fire missions."
+        }
+      ],
+      "tools": ["ArduPilot (ArduCopter / ArduPlane)", "MAVLink 2", "Raspberry Pi 4B", "FLIR Lepton 3.1R", "OpenVSP / Ansys CFD & FEA", "SolidWorks", "SiK 915 MHz Telemetry"],
+      "outcomes": "In Progress — PDR and SDR milestones completed (Fall 2026), including autonomous quadcopter waypoint validation and frozen airframe/electrical design baselines. Full VTOL build, thermal detection bench tests, and integrated mock-fire flight trials scheduled for Spring 2027.",
+      "thumbnail": "assets/images/me460/vtol-cad-top.png",
+      "media": [
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/me460-sdr-report.pdf",
+          "caption": "SDR Final Report & Appendices (PDF)"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/me460-sdr-build-docs.pdf",
+          "caption": "SDR Build Documentation (PDF)"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/me460-sdr-presentation.pdf",
+          "caption": "SDR Final Presentation (PDF)"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/me460-pdr-report.pdf",
+          "caption": "PDR Written Report (PDF)"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/me460-pdr-presentation.pdf",
+          "caption": "PDR Presentation Slides (PDF)"
+        }
+      ]
+    },
+    {
       "id": "chem-study-randomizer",
       "title": "Randomized Chemistry Study Script",
       "course": "Personal Projects",
@@ -694,22 +755,6 @@
       "tools": ["Python"],
       "outcomes": "Broke sequential memorization during high-stakes exam prep and reinforced using code as a fast, everyday problem-solving tool.",
       "thumbnail": "assets/images/personal/python-code.jpg",
-      "media": []
-    },
-    {
-      "id": "senior-design-fire",
-      "title": "Fire Detection & Alert Delivery System",
-      "course": "Senior Design (ME 460/462)",
-      "timeline": "Fall 2026 – Spring 2027",
-      "contributions": ["Mechanical", "Programming/Circuitry", "Leadership"],
-      "highlights": [],
-      "summary": "Placeholder card for your Senior Design capstone project. We'll expand full specs, metrics, and media next.",
-      "details": "Ready to populate with SDR milestones, CAD renders, system architecture, and test videos.",
-      "role": "",
-      "sections": [],
-      "tools": [],
-      "outcomes": "",
-      "thumbnail": "",
       "media": []
     }
   ]
