@@ -686,7 +686,7 @@
       "sections": [
         {
           "heading": "Phase 1 — Preliminary Design Review (PDR): Concept Down-Selection",
-          "body": "Evaluating four concepts against a 18-criterion weighted decision matrix (coverage per flight, endurance, charging time, wind tolerance, scalability, and cost), we selected Concept D—a 4+1 fixed-wing VTOL with a solar ground charging station (7.70/10). The fixed wing delivers the cruise efficiency needed for ≥3 km² unique ground coverage per 35-minute patrol, while four vertical lift rotors eliminate runway requirements and enable precision docking."
+          "body": "Evaluating four concepts against an 18-criterion weighted decision matrix (coverage per flight, endurance, charging time, wind tolerance, scalability, and cost), we selected Concept D—a 4+1 fixed-wing VTOL with a solar ground charging station (7.70/10). The fixed wing delivers the cruise efficiency needed for ≥3 km² unique ground coverage per 35-minute patrol, while four vertical lift rotors eliminate runway requirements and enable precision docking."
         },
         {
           "heading": "Phase 2 — System Definition Review (SDR) & Prototype Validation",
@@ -761,6 +761,46 @@
       "outcomes": "Broke sequential memorization during high-stakes exam prep and reinforced using code as a fast, everyday problem-solving tool.",
       "thumbnail": "assets/images/personal/python-code.jpg",
       "media": []
+    },
+    {
+      "id": "sebu-pearl-preeclampsia",
+      "title": "PEARL — Preeclampsia Early Assessment of Risk with Longitudinal Monitoring",
+      "course": "Personal Projects",
+      "timeline": "2026",
+      "contributions": ["Programming/Circuitry", "Analysis/Data Processing", "Leadership"],
+      "summary": "Standalone, portable ML-enabled prenatal screening platform developed by Societal Engineers of Boston University (SEBU) for the 2026 NIH DEBUT Challenge; featured at BMES 2026 and in BU media.",
+      "highlights": [
+        "Recruited mid-project to own the core machine learning pipeline, training and validating an XGBoost classifier on 6,962–6,965 cleaned patient records (from 10,038 total) in the nuMoM2b cohort.",
+        "Achieved 90.3% sensitivity (9.7% false negative rate) and 0.738 ROC-AUC (0.159 PR-AUC) using dynamic missing-data masking for 1-, 2-, and 3-visit longitudinal predictions.",
+        "Addressed severe 4.48% positive class imbalance (312 positive cases) with scale_pos_weight = 21.288 and collaborated with teammate Thanaisawan Hill to tune the final 0.250 probability threshold.",
+        "Selected for poster abstract presentation at the 2026 BMES Annual Meeting (Orlando, FL), presented digitally at the 2026 nuMoM2b-HHS2 Annual Network Meeting, and featured in the BU Center for Innovation in Social Science newspaper."
+      ],
+      "details": "PEARL (Preeclampsia Early Assessment of Risk with Longitudinal monitoring) is a portable, standalone screening platform built by the 8-person interdisciplinary Societal Engineers of Boston University (SEBU) team under Associate Professor Michael L. Smith and funded by BU's Bioengineering Technology & Entrepreneurship Center (BTEC) for the 2026 NIH DEBUT Challenge. Designed for low-resource environments without continuous internet connectivity, the briefcase-style unit pairs custom ECG/PPG pulse-transit-time (PTT) wristbands (AD8232 + MAX30102 + RP2040) with a Raspberry Pi 5 touchscreen interface, local SQLite storage (50,000+ patient profiles), and an explainable XGBoost risk classifier.",
+      "role": "After the original ML lead departed, I was recruited by teammate Neel Sajja to take over the machine learning backbone of the project. I developed and implemented the core XGBoost training, preprocessing, and validation pipeline (handling static/longitudinal feature engineering, dynamic missing-visit masking, and stratified 3-fold cross-validation), working alongside Thanaisawan Hill who fine-tuned the final classification threshold and false-positive/false-negative balance. Tobias Maluf-Mas founded and led the overall team, managing hardware, funding, and external partnerships.",
+      "sections": [
+        {
+          "heading": "Machine Learning Pipeline & Longitudinal Risk Assessment",
+          "body": "Working with de-identified data from 10,038 nulliparous participants in the nuMoM2b cohort (accessed via a formal RTI International data-sharing agreement), I filtered and preprocessed the dataset down to ~6,962–6,965 usable records. The XGBoost model supports two operational modes—non-longitudinal (baseline demographics, BMI, medical history, and Visit 1 BP) and longitudinal (incorporating weight, gestational age, systolic/diastolic BP, and rate-of-change in Mean Arterial Pressure across Visits 1–3). Because XGBoost handles missing values natively, the system seamlessly evaluates patients with only 1 visit while updating risk estimates and surfacing the top three contributing risk factors as new visits are added."
+        },
+        {
+          "heading": "Class Imbalance & Screening Threshold Optimization",
+          "body": "Because only 312 patients (~4.48%) in the cleaned dataset were positive preeclampsia cases, standard 0.50 cutoff classification missed too many at-risk patients. To prioritize screening sensitivity, the model used scale_pos_weight = 21.288 during training and a lowered decision threshold of 0.250 (tuned with Thanaisawan Hill). On stratified 3-fold cross-validation with an 80/20 split, the final model achieved 90.3% sensitivity (9.7% FNR), 40.5% specificity (59.5% FPR), 0.738 ROC-AUC, and 0.159 PR-AUC—an intentional tradeoff suited for early clinical risk escalation rather than standalone diagnosis."
+        },
+        {
+          "heading": "Recognition, Conferences & Media Coverage",
+          "body": "PEARL achieved significant external visibility across academic and university venues:\n• BMES 2026 Annual Meeting (Oct 24, 2026, Orlando, FL): Accepted poster abstract presented by the team.\n• nuMoM2b-HHS2 Annual Network Meeting (Sept 22, 2026): Project report presented digitally to researchers at Northwestern Medicine Prentice Women's Hospital.\n• BU Center for Innovation in Social Science (July 1, 2026): Featured in the article \"Innovation with Impact: BU Engineering Students Develop Preeclampsia Detection Device Informed by Social Science\" by Shannon Landis."
+        }
+      ],
+      "tools": ["Python", "XGBoost", "Scikit-Learn", "BU SCC (HPC)", "SQLite", "Raspberry Pi 5", "RP2040", "AD8232 / MAX30102"],
+      "outcomes": "Completed working standalone prototype for the 2026 NIH DEBUT Challenge (est. $331.60/unit at 1,000-unit scale), presented at BMES 2026 and the nuMoM2b-HHS2 Annual Network Meeting, and featured in BU's Center for Innovation in Social Science newspaper. SEBU has since grown to 29 recognized members.",
+      "thumbnail": "assets/images/personal/sebu-logo.png",
+      "media": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/embed/ZqfFUjzR8_M",
+          "caption": "PEARL Official Functional Prototype Showcase Video"
+        }
+      ]
     }
   ]
 }
