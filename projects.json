@@ -702,6 +702,11 @@
       "thumbnail": "assets/images/me460/vtol-cad-top.png",
       "media": [
         {
+          "type": "youtube",
+          "url": "https://drive.google.com/file/d/1QP3KivMe4wMsv4ntYxmvhKk2XCbyvtu0/preview",
+          "caption": "Autonomous Waypoint Flight Test — Quadcopter Critical-Item Prototype"
+        },
+        {
           "type": "pdf",
           "url": "assets/pdfs/me460-sdr-report.pdf",
           "caption": "SDR Final Report & Appendices (PDF)"
