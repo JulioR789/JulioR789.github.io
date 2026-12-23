@@ -792,7 +792,7 @@
         }
       ],
       "tools": ["Python", "XGBoost", "Scikit-Learn", "BU SCC (HPC)", "SQLite", "Raspberry Pi 5", "RP2040", "AD8232 / MAX30102"],
-      "outcomes": "Completed working standalone prototype for the 2026 NIH DEBUT Challenge (est. $331.60/unit at 1,000-unit scale), presented at BMES 2026 and the nuMoM2b-HHS2 Annual Network Meeting, and featured in BU's Center for Innovation in Social Science newspaper. SEBU has since grown to 29 recognized members.",
+      "outcomes": "Completed working standalone prototype for the 2026 NIH DEBUT Challenge (est. $331.60/unit at 1,000-unit scale), presented at BMES 2026 and the nuMoM2b-HHS2 Annual Network Meeting, and featured in BU's Center for Innovation in Social Science newspaper.",
       "thumbnail": "assets/images/personal/sebu-logo.png",
       "media": [
         {
