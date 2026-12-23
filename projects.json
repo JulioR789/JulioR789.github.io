@@ -462,6 +462,62 @@
       ]
     },
     {
+      "id": "me345-knot-today-adml",
+      "title": "Knot Today — Automated Earbud Organizer (BU ADML)",
+      "course": "Automation Machining (ME 345)",
+      "timeline": "Fall 2026",
+      "contributions": ["Mechanical", "Programming/Circuitry", "Analysis/Data Processing", "Leadership"],
+      "summary": "End-to-end automated CNC machining and UR5 robotic assembly cell workflow in BU's ADML to produce a snap-fit wired earbud organizer from HDPE Stock U.",
+      "highlights": [
+        "Solely authored the UR5 robotic assembly program (Rosie) featuring squaring algorithms, secondary-vise flipping, offset blocks on the primary vise, and a custom force-testing waypoint script for repeatable tolerance-edge assembly.",
+        "Designed original Revision 1 CAD and Fusion 360 CAM toolpaths as well as Revision 2 iterations; identified the need for a central oval-peg chamfer in the final Revision 3 production design to achieve 100% assembly and functional yield.",
+        "Led early-stage planning, scheduling, and route coordination prior to ADML execution, and consulted with teammates to stabilize working BUMES scripts before optimization.",
+        "Validated CNC/robot stack-up tolerances (±0.0485 in worst-case linear stack; 0.025 in × 45° chamfer exceeding 0.0133 in combined diagonal error) and lean design simplifications (removing 4 redundant alignment pins).",
+        "Delivered the full Product Design section of the final presentation and helped drive the automated cell to produce 4 complete products (theoretical max TH = 9.65 parts/hr, $4.12/unit)."
+      ],
+      "details": "For ME 345 (Automated Manufacturing), our 6-person team (Group C7) designed, machined, programmed, and executed an automated production line inside Boston University's Automated Design and Manufacturing Laboratory (ADML) for 'Knot Today'—a two-piece HDPE wired earbud organizer with pass-through ports for the earbuds and plug, a central oval cable-wrapping pillar, and ergonomic finger slots.",
+      "role": "In the early design and route-planning phases, I coordinated team scheduling and task delegation before transitioning to a supporting consultation role once Luis Macias and Max Kohl took charge of BUMES execution. I created Revision 1 CAD and Fusion 360 CAM planning, designed Revision 2 from shop-floor notes and prototypes, drove the critical final-production chamfer recommendation, solely programmed the UR5 robotic assembly sequence (squaring, flipping, offset blocks, and force-testing script), consulted on stabilizing the working BUMES scripts, and presented the entire Product Design section.",
+      "sections": [
+        {
+          "heading": "Phase 1 — Product Design & Tolerance Iterations",
+          "body": "Both the base and lid were sized directly to standard HDPE Stock U blanks (2.000\" × 3.000\" × 0.750\") to eliminate perimeter milling and keep factory-finished outer faces for UR5 pneumatic grippers. Revision 1 used four corner alignment pins/holes that bound up under the UR5's ±0.009\" repeatability. After building Revision 2 with chamfers and enlarged holes, testing revealed pins weren't even needed for retention. In Revision 3, we removed all four pins, added ergonomic finger-access slots, widened the cord slots to 0.40\", and added a 0.025\" × 45° chamfer on both the central oval peg and lid pocket—exceeding the ±0.0133\" combined XY error and turning a tight press fit into a repeatable snap fit (100% assembly & functional yield)."
+        },
+        {
+          "heading": "Phase 2 — Robotic Assembly Programming & Force Testing",
+          "body": "I wrote the entire UR5 assembly program for Station 1 ('Rosie') independently. Because slight positional variance from the conveyor and stock could cause binding or over-current faults, I built squaring routines (iterating through multiple algorithms), a secondary-vise flipping sequence, and physical offset blocks on the primary vise. To make sure parts at opposite ends of CNC/stock tolerance assembled reliably every cycle, I also created a secondary force-testing script to measure pressing resistance and fine-tune approach waypoints and dwell times."
+        },
+        {
+          "heading": "Phase 3 — ADML Automation, CIM Scheduling & Cost Analysis",
+          "body": "The automated cell ran parallel machining on Haas Mini Mills 'Cayenne' (Base: 3:50) and 'Paprika' (Lid: 2:35), tended by UR5 robots 'Mary' and 'Edie' with conveyor transfers to 'Rosie' for final assembly. Using BUMES CSV logs, the team quantified the Base mill-unload step (373.12 s) as the system bottleneck—yielding a theoretical max throughput of 9.65 parts/hr, steady-state WIP of 2 sets, 25.8% NVA (Base) / 66.4% NVA (Lid), and a unit cost of $4.12 ($3.78 HDPE material + $0.34 machine operating cost). Consulting early to lock in a stable working BUMES script proved essential, as the later optimization script never ran reliably."
+        }
+      ],
+      "tools": ["Fusion 360 (CAD/CAM)", "UR5 Collaborative Robots", "Haas Mini Mills", "BU ADML / BUMES", "GD&T & Tolerance Stack-Up", "CIM & Lean Analysis"],
+      "outcomes": "Successfully demonstrated full automated machining and robotic assembly of 4 complete 'Knot Today' units in BU's ADML, achieving 100% final assembly and functional yield while lowering machining complexity through lean pin removal.",
+      "thumbnail": "assets/images/me345/knot-today-thumb.jpg",
+      "media": [
+        {
+          "type": "youtube",
+          "url": "https://drive.google.com/file/d/1AL7x050RTcytpGszLr4c70cy_bcq_bYT/preview",
+          "caption": "Final 4-Product Automated Creation & Assembly Video (BU ADML)"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/me345-final-report.pdf",
+          "caption": "ME 345 Final Project Report (PDF)"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/me345-progress-report.pdf",
+          "caption": "ME 345 Project Progress Report (PDF)"
+        },
+        {
+          "type": "pdf",
+          "url": "assets/pdfs/me345-presentation.pdf",
+          "caption": "ME 345 Final Presentation Slides (PDF)"
+        }
+      ]
+    },
+    {
       "id": "chem-study-randomizer",
       "title": "Randomized Chemistry Study Script",
       "course": "Personal Projects",
